@@ -175,6 +175,7 @@ export function TerminalCard({ doc, theme }: { doc: StackDoc; theme: Theme }) {
           marginTop: TERMINAL.gap,
           fontSize: TYPE.meta.size,
           fontWeight: TYPE.meta.weight,
+          lineHeight: TYPE.meta.lineHeight,
           letterSpacing: TYPE.meta.tracking * TYPE.meta.size,
           color: c.inkMuted,
         }}
