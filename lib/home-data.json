@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-11T12:37:27.045Z",
+  "generatedAt": "2026-12-02T01:46:38.374Z",
   "stars": 2,
   "docs": {
     "cybprom/stackshot": {
@@ -66,6 +66,12 @@
           "category": "infra",
           "items": [
             {
+              "id": "vercel",
+              "display": "Vercel",
+              "symbol": "Vc",
+              "description": "Deployment platform."
+            },
+            {
               "id": "upstash",
               "display": "Upstash",
               "symbol": "Up",
@@ -124,7 +130,7 @@
       "owner": "vercel",
       "repo": "next.js",
       "language": "JavaScript",
-      "stars": 143470,
+      "stars": 143905,
       "layers": [
         {
           "category": "frontend",
@@ -356,7 +362,6 @@
         "cargo:quote",
         "cargo:rand",
         "cargo:rayon",
-        "cargo:react_compiler",
         "cargo:react_remove_properties",
         "cargo:regex",
         "cargo:regress",
@@ -380,6 +385,7 @@
         "cargo:styled_jsx",
         "cargo:swc_ecma_react_compiler",
         "cargo:swc_emotion",
+        "cargo:swc_fork_react_compiler",
         "cargo:swc_plugin_backend_wasmtime",
         "cargo:swc_relay",
         "cargo:swc_sourcemap",
@@ -535,7 +541,7 @@
       "owner": "pmndrs",
       "repo": "zustand",
       "language": "TypeScript",
-      "stars": 58918,
+      "stars": 59113,
       "layers": [
         {
           "category": "frontend",
@@ -647,7 +653,7 @@
       "owner": "excalidraw",
       "repo": "excalidraw",
       "language": "TypeScript",
-      "stars": 135497,
+      "stars": 136711,
       "layers": [
         {
           "category": "frontend",
@@ -742,6 +748,12 @@
           "category": "tooling",
           "items": [
             {
+              "id": "pnpm-workspaces",
+              "display": "pnpm workspaces",
+              "symbol": "Pn",
+              "description": "pnpm monorepo with multiple packages."
+            },
+            {
               "id": "vite",
               "display": "Vite",
               "symbol": "Vi",
@@ -763,13 +775,6 @@
               "version": "1"
             },
             {
-              "id": "yarn",
-              "display": "Yarn",
-              "symbol": "Ya",
-              "description": "JavaScript package manager.",
-              "version": "1"
-            },
-            {
               "id": "typescript",
               "display": "TypeScript",
               "symbol": "Ts",
@@ -777,14 +782,14 @@
               "version": "5"
             },
             {
-              "id": "prettier",
-              "display": "Prettier",
-              "symbol": "Pr",
-              "description": "Code formatter.",
-              "version": "2"
+              "id": "eslint",
+              "display": "ESLint",
+              "symbol": "El",
+              "description": "Linter.",
+              "version": "7"
             }
           ],
-          "overflow": 0
+          "overflow": 2
         }
       ],
       "unmapped": [
@@ -800,13 +805,19 @@
         "npm:clsx",
         "npm:docusaurus-plugin-sass",
         "npm:docusaurus2-dotenv",
+        "npm:esbuild-sass-plugin",
+        "npm:fake-indexeddb",
+        "npm:fonteditor-core",
         "npm:http-server",
         "npm:i18next-browser-languagedetector",
         "npm:idb-keyval",
+        "npm:jest-diff",
         "npm:jsdom",
+        "npm:lodash.throttle",
+        "npm:nanoid",
         "npm:pepjs",
         "npm:prism-react-renderer",
-        "npm:rewire",
+        "npm:sass-loader",
         "npm:uqr",
         "npm:vite-plugin-checker",
         "npm:vite-plugin-ejs",
@@ -814,14 +825,17 @@
         "npm:vite-plugin-pwa",
         "npm:vite-plugin-sitemap",
         "npm:vite-plugin-svgr",
-        "npm:vitest-canvas-mock"
+        "npm:vitest-canvas-mock",
+        "npm:wawoff2",
+        "npm:which",
+        "npm:workbox-window"
       ]
     },
     "immich-app/immich": {
       "owner": "immich-app",
       "repo": "immich",
       "language": "TypeScript",
-      "stars": 118820,
+      "stars": 120640,
       "layers": [
         {
           "category": "frontend",
@@ -892,7 +906,7 @@
               "version": "0.29"
             }
           ],
-          "overflow": 7
+          "overflow": 8
         },
         {
           "category": "infra",
@@ -963,16 +977,21 @@
         "cargo:libc",
         "cargo:moxcms",
         "cargo:mp4parse",
+        "cargo:napi-build",
+        "cargo:napi-derive",
         "cargo:pic-scale",
         "cargo:quick_cache",
         "cargo:rav1d",
         "cargo:rayon",
+        "cargo:rs-vips",
         "cargo:yuv",
         "npm:@eslint/js",
         "npm:@extism/extism",
         "npm:@futo-org/backups-orchestrator-api",
         "npm:@ianvs/prettier-plugin-sort-imports",
+        "npm:@immich/nestjs-standard-schema",
         "npm:@immich/sql-tools",
+        "npm:@immich/walkrs",
         "npm:@mdi/js",
         "npm:@mdi/react",
         "npm:@mdx-js/react",
@@ -994,7 +1013,6 @@
         "npm:docusaurus-lunr-search",
         "npm:eslint-import-resolver-typescript",
         "npm:exiftool-vendored",
-        "npm:fast-glob",
         "npm:fluent-ffmpeg",
         "npm:generic-pool",
         "npm:geo-tz",
@@ -1016,17 +1034,14 @@
         "npm:nestjs-otel",
         "npm:nodemailer",
         "npm:openid-client",
-        "npm:picomatch",
         "npm:pngjs",
         "npm:prettier-eslint",
         "npm:prism-react-renderer",
         "npm:raw-loader",
         "npm:react-email",
-        "npm:reflect-metadata",
         "npm:rxjs",
         "npm:sanitize-filename",
         "npm:semver",
-        "npm:sharp",
         "npm:sirv",
         "npm:sql-formatter",
         "npm:supertest",
@@ -1079,7 +1094,7 @@
       "owner": "apache",
       "repo": "airflow",
       "language": "Python",
-      "stars": 47446,
+      "stars": 47790,
       "layers": [
         {
           "category": "backend",
@@ -1207,6 +1222,7 @@
         "pypi:apache-airflow-providers-apache-livy",
         "pypi:apache-airflow-providers-apache-pig",
         "pypi:apache-airflow-providers-apache-pinot",
+        "pypi:apache-airflow-providers-apache-polaris",
         "pypi:apache-airflow-providers-apache-spark",
         "pypi:apache-airflow-providers-apache-tinkerpop",
         "pypi:apache-airflow-providers-apprise",
@@ -1385,7 +1401,7 @@
       "owner": "fastapi",
       "repo": "fastapi",
       "language": "Python",
-      "stars": 104696,
+      "stars": 105166,
       "layers": [
         {
           "category": "backend",
@@ -1540,7 +1556,7 @@
       "owner": "pandas-dev",
       "repo": "pandas",
       "language": "Python",
-      "stars": 50581,
+      "stars": 50703,
       "layers": [
         {
           "category": "backend",
@@ -1650,7 +1666,7 @@
       "owner": "pocketbase",
       "repo": "pocketbase",
       "language": "Go",
-      "stars": 61598,
+      "stars": 61615,
       "layers": [
         {
           "category": "frontend",
@@ -1761,8 +1777,8 @@
     "grafana/grafana": {
       "owner": "grafana",
       "repo": "grafana",
-      "language": "TypeScript",
-      "stars": 77830,
+      "language": "Go",
+      "stars": 78387,
       "layers": [
         {
           "category": "frontend",
@@ -2016,6 +2032,7 @@
         "go:github.com/google/wire",
         "go:github.com/googleapis/gax-go/v2",
         "go:github.com/gorilla/mux",
+        "go:github.com/gorilla/websocket",
         "go:github.com/grafana/alerting",
         "go:github.com/grafana/alerting/apps/historian",
         "go:github.com/grafana/authlib",
@@ -2058,6 +2075,7 @@
         "go:github.com/grafana/grafana/apps/scope",
         "go:github.com/grafana/grafana/apps/secret",
         "go:github.com/grafana/grafana/apps/shorturl",
+        "go:github.com/grafana/grafana/apps/userstorage",
         "go:github.com/grafana/grafana/pkg/apimachinery",
         "go:github.com/grafana/grafana/pkg/apiserver",
         "go:github.com/grafana/grafana/pkg/infra/features",
@@ -2152,6 +2170,7 @@
         "go:go.yaml.in/yaml/v3",
         "go:gocloud.dev",
         "go:gocloud.dev/secrets/hashivault",
+        "go:golang.org/x/mod",
         "go:golang.org/x/net",
         "go:golang.org/x/oauth2",
         "go:golang.org/x/sync",
@@ -2233,13 +2252,13 @@
         "npm:@react-aria/utils",
         "npm:@react-awesome-query-builder/ui",
         "npm:@react-types/shared",
-        "npm:@rollup/plugin-node-resolve",
         "npm:@rsdoctor/rspack-plugin",
         "npm:@rspack/cli",
         "npm:@rspack/core",
         "npm:@rspack/dev-server",
         "npm:@rspack/plugin-react-refresh",
         "npm:@swc/helpers",
+        "npm:@swc/jest",
         "npm:@tanstack/react-virtual",
         "npm:@typescript/native",
         "npm:@visx/event",
@@ -2291,6 +2310,7 @@
         "npm:html-to-image",
         "npm:i18next-cli",
         "npm:idb",
+        "npm:ignore",
         "npm:immer",
         "npm:immutable",
         "npm:infinite-viewer",
@@ -2326,6 +2346,7 @@
         "npm:ml-regression-simple-linear",
         "npm:moment",
         "npm:monaco-editor",
+        "npm:monocart-coverage-reports",
         "npm:moveable",
         "npm:mutationobserver-shim",
         "npm:nanoid",
@@ -2364,8 +2385,8 @@
         "npm:redux-mock-store",
         "npm:redux-thunk",
         "npm:reselect",
-        "npm:rollup-plugin-esbuild",
-        "npm:rollup-plugin-node-externals",
+        "npm:rolldown",
+        "npm:rolldown-plugin-dts",
         "npm:rspack-manifest-plugin",
         "npm:rxjs",
         "npm:selecto",
@@ -2379,7 +2400,6 @@
         "npm:testing-library-selector",
         "npm:tinycolor2",
         "npm:ts-checker-rspack-plugin",
-        "npm:ts-jest",
         "npm:ts-morph",
         "npm:ts-node",
         "npm:type-fest",
@@ -2398,7 +2418,7 @@
       "owner": "gohugoio",
       "repo": "hugo",
       "language": "Go",
-      "stars": 90445,
+      "stars": 90613,
       "layers": [
         {
           "category": "frontend",
@@ -2519,6 +2539,7 @@
         "go:github.com/gohugoio/httpcache",
         "go:github.com/gohugoio/hugo-goldmark-extensions/extras",
         "go:github.com/gohugoio/hugo-goldmark-extensions/passthrough",
+        "go:github.com/gohugoio/qr",
         "go:github.com/google/go-cmp",
         "go:github.com/gorilla/websocket",
         "go:github.com/hairyhenderson/go-codeowners",
@@ -2555,7 +2576,6 @@
         "go:golang.org/x/text",
         "go:golang.org/x/tools",
         "go:google.golang.org/api",
-        "go:rsc.io/qr",
         "npm:@alpinejs/focus",
         "npm:@alpinejs/persist"
       ]
@@ -2564,7 +2584,7 @@
       "owner": "astral-sh",
       "repo": "uv",
       "language": "Rust",
-      "stars": 91951,
+      "stars": 92841,
       "layers": [
         {
           "category": "frontend",
@@ -2606,7 +2626,7 @@
               "display": "Rust",
               "symbol": "Rs",
               "description": "Rust toolchain.",
-              "version": "1.97"
+              "version": "1.98"
             },
             {
               "id": "serde",
@@ -2869,7 +2889,7 @@
       "owner": "denoland",
       "repo": "deno",
       "language": "Rust",
-      "stars": 108958,
+      "stars": 109091,
       "layers": [
         {
           "category": "backend",
@@ -3268,7 +3288,7 @@
       "owner": "mastodon",
       "repo": "mastodon",
       "language": "Ruby",
-      "stars": 50547,
+      "stars": 50637,
       "layers": [
         {
           "category": "frontend",
@@ -3563,6 +3583,7 @@
         "npm:@eslint/js",
         "npm:@floating-ui/react-dom",
         "npm:@formatjs/cli",
+        "npm:@formatjs/intl-durationformat",
         "npm:@formatjs/intl-pluralrules",
         "npm:@formatjs/unplugin",
         "npm:@gamestdio/websocket",
@@ -3592,6 +3613,7 @@
         "npm:debug",
         "npm:delegated-events",
         "npm:detect-passive-events",
+        "npm:eld",
         "npm:emoji-mart",
         "npm:emojibase",
         "npm:emojibase-data",
@@ -3610,7 +3632,6 @@
         "npm:intl-messageformat",
         "npm:js-yaml",
         "npm:jsdom",
-        "npm:lande",
         "npm:lodash",
         "npm:msw-storybook-addon",
         "npm:path-complete-extname",
@@ -3653,7 +3674,7 @@
       "owner": "laravel",
       "repo": "laravel",
       "language": "Blade",
-      "stars": 85448,
+      "stars": 85446,
       "layers": [
         {
           "category": "frontend",
@@ -3741,7 +3762,7 @@
       "owner": "supabase",
       "repo": "supabase",
       "language": "TypeScript",
-      "stars": 114826,
+      "stars": 115738,
       "layers": [
         {
           "category": "frontend",
@@ -3795,7 +3816,8 @@
               "id": "node",
               "display": "Node",
               "symbol": "No",
-              "description": "JavaScript runtime."
+              "description": "JavaScript runtime.",
+              "version": "26"
             },
             {
               "id": "openai",
@@ -3872,11 +3894,10 @@
               "description": "Typed JavaScript."
             },
             {
-              "id": "eslint",
-              "display": "ESLint",
-              "symbol": "El",
-              "description": "Linter.",
-              "version": "9"
+              "id": "oxc",
+              "display": "Oxc",
+              "symbol": "Ox",
+              "description": "Rust-based linter and formatter."
             }
           ],
           "overflow": 2
@@ -3894,7 +3915,6 @@
         "npm:@graphql-codegen/typescript-resolvers",
         "npm:@har-sdk/openapi-sampler",
         "npm:@hookform/resolvers",
-        "npm:@ianvs/prettier-plugin-sort-imports",
         "npm:@mdx-js/loader",
         "npm:@mdx-js/react",
         "npm:@next/bundle-analyzer",
@@ -3909,6 +3929,7 @@
         "npm:acorn",
         "npm:acorn-typescript",
         "npm:amaro",
+        "npm:astro-eslint-parser",
         "npm:beautiful-mermaid",
         "npm:cheerio",
         "npm:class-variance-authority",
