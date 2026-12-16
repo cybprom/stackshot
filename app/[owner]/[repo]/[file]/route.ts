@@ -56,6 +56,9 @@ export async function GET(
     status: 200,
     headers: {
       "content-type": "image/png",
+      // Without it a cold response streams with no length, and Camo cached a cut-off
+      // body as the whole card.
+      "content-length": String(bytes.length),
       // Chosen in lib/serve-card, where it is tested: the value depends on whether the
       // failure fixes itself. ADR-0026, ADR-0027.
       "cache-control": cacheControl,
