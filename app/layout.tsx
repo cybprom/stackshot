@@ -7,7 +7,7 @@ import "./globals.css";
 // The same two faces the card uses, from the same files, at every weight the card uses:
 // the preview draws a Tiles symbol in Archivo 700, and a weight the browser has to
 // synthesize is a drift on the default style's most prominent glyph. Commit Mono ships
-// 400 and 700 only. GOTCHAS 014, 047.
+// 400 and 700 only.
 const commitMono = localFont({
   src: [
     { path: "../public/fonts/CommitMono-400-Regular.ttf", weight: "400", style: "normal" },

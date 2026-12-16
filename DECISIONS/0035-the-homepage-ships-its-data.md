@@ -7,7 +7,7 @@
 
 Three things on the homepage need a resolved stack before a visitor arrives: the intro card
 (`cybprom/stackshot`, which layout C generates ~0.9s after load), the drifting wall of
-mini-cards behind C's panel, and the nav's star count. The ROADMAP had always treated these
+mini-cards behind C's panel, and the nav's star count. The plan had always treated these
 as one requirement rather than three ad hoc ones.
 
 The requirement is absolute: **the homepage never waits on GitHub, on any path.** Not on a

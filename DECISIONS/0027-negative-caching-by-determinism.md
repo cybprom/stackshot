@@ -11,7 +11,7 @@ under the same scheme as a success. That was written with a deleted repo in mind
 pointing at a 404 should not re-run detection on every cold CDN request.
 
 It is the wrong rule for half the failures we actually produce, and the live measurements
-in GOTCHAS 042 made that concrete rather than theoretical. `pmndrs/zustand` timed out once
+of resolve timing made that concrete rather than theoretical. `pmndrs/zustand` timed out once
 against a 4s deadline. Under the single rule, that one unlucky request makes the repo
 unavailable for **ten minutes** — a repo that is fine, whose stack resolves correctly, and
 which would have succeeded on the next attempt.

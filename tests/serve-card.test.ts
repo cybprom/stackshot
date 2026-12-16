@@ -98,7 +98,7 @@ describe("a repo that resolves", () => {
     expect(second.bytes.equals(first.bytes)).toBe(true);
   });
 
-  it("serves every spelling of a name from one pointer (GOTCHAS 040)", async () => {
+  it("serves every spelling of a name from one pointer", async () => {
     const cache = memoryCache();
     await serve({ cache, client: fixtureClient("vercel__next.js") }, "vercel", "next.js");
 
@@ -112,7 +112,7 @@ describe("a repo that resolves", () => {
       const result = await serve({ cache, client: forbidden }, owner, repo);
       expect(result.reason).toBeUndefined();
     }
-    // Derived, not a literal: the key is namespaced by deployment (GOTCHAS 043), and the
+    // Derived, not a literal: the key is namespaced by deployment, and the
     // claim under test is that every spelling collapses to one key, not what it spells.
     expect(new Set(cache.calls.filter((c) => c.startsWith("getPointer")))).toEqual(
       new Set([`getPointer ${pointerKey("vercel", "next.js")}`]),

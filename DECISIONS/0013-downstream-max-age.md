@@ -5,7 +5,7 @@
 
 ## Context
 
-The project was planned around an assumption stated in ARCHITECTURE.md and GOTCHAS 008:
+The project was planned around an assumption stated in ARCHITECTURE.md:
 Camo's cache TTL is undocumented, and if it turned out to be long, embedded cards would be
 "effectively immutable once embedded" and that would become a README limitation.
 
@@ -23,8 +23,7 @@ after a purge returning `{"status":"ok"}`.
 A second discovery shaped this: there is a **Fastly layer in front of Camo**, so the chain
 is origin → Vercel edge → Fastly → Camo → browser. And Vercel consumes `s-maxage` without
 forwarding it, so unless an explicit `max-age` is set the downstream chain receives bare
-`public` and falls back to heuristic freshness — which is what was happening by accident
-(GOTCHAS 019).
+`public` and falls back to heuristic freshness — which is what was happening by accident.
 
 ## Options considered
 

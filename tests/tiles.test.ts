@@ -11,7 +11,7 @@ import { DOC_FIXTURES, fixtureDoc } from "@/tests/helpers/fixture-docs";
  * Tiles is content-height, so `tests/fit.test.ts`'s "nothing past the canvas" is nearly
  * vacuous here — the canvas is the content. What can go wrong instead is the grid: five
  * tiles across missed by four units in the design and cost a whole row, silently, because
- * a wrapping flex container simply reflows. GOTCHAS 048.
+ * a wrapping flex container simply reflows.
  *
  * So this measures the grid from satori's own layout pass rather than trusting the
  * arithmetic, and pins the card's height per shape.

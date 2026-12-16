@@ -28,7 +28,7 @@ immediately, at the cost of deciding what a failed first Generate shows in the o
   top-anchored, so anything that changes its height pushes downward only.
 - **Under reduced motion the panel still starts in one column** and snaps. The design
   asked for two columns from the start, but the server cannot see that setting, so it
-  would bring back the layout flash in GOTCHAS 061.
+  would bring back a layout flash on first paint.
 - **A failed first Generate shows that repo's real error card** in the open column, which
   is what its README would get, and Copy stays hidden so nobody copies the example card's
   snippet. A later failure naming a repo does the same and clears the previous card, its

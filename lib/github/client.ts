@@ -66,7 +66,7 @@ export type ClientOptions = {
  * The card route's client: Camo is waiting, so both limits are the tight pair. ADR-0028.
  *
  * Call this inside the route's `createClient` factory and nowhere earlier — constructing a
- * client starts its deadline. GOTCHAS 042.
+ * client starts its deadline.
  */
 export function createCardClient(token: string, fetchImpl?: typeof fetch): GitHubClient {
   return createGitHubClient({ token, fetch: fetchImpl });
@@ -172,7 +172,7 @@ export function createGitHubClient(options: ClientOptions): GitHubClient {
       );
     },
 
-    // Authenticated raw fetches don't touch the core bucket (GOTCHAS 010). The host is
+    // Authenticated raw fetches don't touch the core bucket. The host is
     // fixed here so the token can't be sent anywhere else.
     raw(path) {
       return send(`${RAW}/${path}`, { headers: apiHeaders }, async (res) => ({

@@ -6,7 +6,8 @@
 // writes. A symbol is baked into every cached PNG containing it, so changing one after a
 // card is cached costs a RENDER_VERSION bump and every card carrying it — which is why
 // regenerating in bulk is not something this script should still be able to do.
-// GOTCHAS 049 has how the allocation was made and why the order mattered.
+// Order mattered: whoever is allocated first takes the letters everyone else wanted, so
+// it ran by weight, with household names and languages anchored first.
 import { STACK_MAP } from "@/lib/stack-map";
 
 /**

@@ -22,7 +22,7 @@ import { COLORS, PREVIEW, type Theme } from "@/lib/tokens";
 const useMeasure = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 // Only to size the frame once the bytes are up. Which card is drawn stays CSS's call,
-// because script cannot answer before the first paint. GOTCHAS 056.
+// because script cannot answer before the first paint.
 const DARK_QUERY = "(prefers-color-scheme: dark)";
 function subscribeScheme(onChange: () => void) {
   const query = window.matchMedia(DARK_QUERY);
@@ -43,7 +43,7 @@ const usePrefersDark = () =>
  *
  * **System draws both cards and lets CSS pick**, the way the snippet's `<picture>` does.
  * The alternative is a media query read in JavaScript, which cannot run before the first
- * paint and so shows the light card and corrects it. GOTCHAS 056.
+ * paint and so shows the light card and corrects it.
  */
 export function CardPlate({
   doc,
@@ -274,9 +274,9 @@ export function CardPlate({
               // the same card and the same height when everything agrees — but an error
               // card is shorter than the card it replaces, and so is a PNG rendered from
               // a doc that has since changed, and the HTML then shows below the bytes as
-              // a second card. GOTCHAS 063.
+              // a second card.
               // The space before the interpolation is load-bearing: Tailwind scans source
-              // text for candidates, and `origin-top-left${...}` is not one. GOTCHAS 064.
+              // text for candidates, and `origin-top-left${...}` is not one.
               className={`absolute left-0 top-0 origin-top-left ${layer === "png" ? "card-html-out" : ""}`}
               aria-hidden={layer === "png"}
               style={{ width: PREVIEW_WIDTH, transform: `scale(${frame.scale})` }}

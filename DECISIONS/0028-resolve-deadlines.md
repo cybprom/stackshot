@@ -2,13 +2,13 @@
 
 **Status:** Accepted
 **Date:** 2026-09-27
-**Closes:** GOTCHAS 027, open since 2026-09-22
+**Closes:** the deadline question, open since 2026-09-22
 
 ## Context
 
 `PER_FETCH_MS = 2500` and `RESOLVE_DEADLINE_MS = 4000` were chosen on the M0 plan's
 reasoning — a ~2.4s cold render inside an 8s working estimate for Camo — before anything
-had been measured. GOTCHAS 027 then recorded that both failed repeatedly against the repos
+had been measured. Local measurements then showed that both failed repeatedly against the repos
 a stranger would paste first, from the author's machine in Lagos, and left the values open
 pending a deployed measurement.
 
@@ -19,7 +19,7 @@ during Milestone 2, producing error cards for repos that resolve correctly.
 ## The measurement
 
 Deployed to `stackshot-one.vercel.app`, region `iad1`, against the stable production alias
-with the CDN bypassed so every request reached the function. Full numbers in GOTCHAS 027.
+with the CDN bypassed so every request reached the function.
 
 ```
 vercel/next.js, 7 consecutive cold resolves, server-side
@@ -85,7 +85,7 @@ URL typed by hand.
   `iad1`, Upstash reads run 4–106 ms with a 4 ms floor, which confirms same-region (US
   East) placement; a warm request's entire server-side cache work is 15–50 ms typical
   against a `CACHE_TIMEOUT_MS` of 500. They also sit outside the resolve deadline
-  entirely, since the client is constructed after them (GOTCHAS 042).
+  entirely, since the client is constructed after them.
 - Cold start is ~900 ms and independent of all of this. The deadline does not govern it,
   and a cold function serving a warm cache never resolves at all.
 

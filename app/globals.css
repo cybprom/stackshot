@@ -6,7 +6,7 @@
    The palette is plain custom properties, not `@theme`, because `@theme` is resolved at
    build time and silently ignores the media query it is nested in — the dark values then
    overwrite the light ones for every visitor. `@theme inline` below maps these through to
-   Tailwind's utilities. GOTCHAS 046. */
+   Tailwind's utilities. */
 :root {
   --surface: #edeeea;
   --ink: #101615;
@@ -101,7 +101,7 @@
 
    Neither class touches --preview-page or the .scheme-* rules. The previewed card's
    System has to stay a media query answered in CSS, and the card's own colours come from
-   lib/tokens by theme, so a pinned band cannot reach either. GOTCHAS 056.
+   lib/tokens by theme, so a pinned band cannot reach either.
 
    The values are repeated rather than referenced, because the blocks above assign them to
    the same names. tests/tokens.test.ts is the seam that stops the copies drifting, exactly
@@ -207,7 +207,7 @@
 }
 
 /* The site scale. Mono 400 and 700 are the only weights shipped, so site/label is 400 and
-   its tracking carries the distinction. DESIGN.md's table said 500; see GOTCHAS 045. */
+   its tracking carries the distinction. A 500 would silently fall back to another face. */
 @utility site-display {
   font-family: var(--font-display);
   font-size: 56px;
@@ -242,8 +242,7 @@
   line-height: 1.5;
 }
 /* Section headlines, Archivo 800. The site's only use of ExtraBold and the card's
-   never — lib/render/fonts.ts carries its own weights and no card step asks for 800.
-   ROADMAP, Phase 5 step 4. */
+   never — lib/render/fonts.ts carries its own weights and no card step asks for 800. */
 @utility site-section {
   font-family: var(--font-display);
   font-size: 38px;
@@ -604,8 +603,7 @@ body {
 
 /* The panel opens once. `max-width`, so both ends are absolute lengths and `width: 100%`
    underneath keeps the open panel inside a narrower viewport. The plate must not ease its
-   height while this runs: its observer reports the widening as a resize, which snaps.
-   GOTCHAS 057. */
+   height while this runs: its observer reports the widening as a resize, which snaps. */
 .panel-shell {
   gap: 56px;
   max-width: var(--panel-max);
@@ -797,7 +795,7 @@ body {
 
    A symmetric crossfade would be the obvious alternative and is worse: two half-opaque
    copies of the same card composite to about three quarters, so every arrival would dip.
-   The delay here is CROSSFADE_MS and the two move together. GOTCHAS 063. */
+   The delay here is CROSSFADE_MS and the two move together. */
 .card-html-out {
   opacity: 0;
   transition: opacity 0s linear 200ms;
@@ -823,7 +821,6 @@ body {
    `<picture>` in the snippet does for the PNG. No script can know the visitor's scheme
    before the first paint, so answering this in JavaScript renders the light card and
    corrects it a frame later — a flash on the one element the page exists to show.
-   GOTCHAS 056.
 
    `visibility`, not `display`: both keep their layout boxes, so the in-flow light card
    still gives the plate its height to measure whichever scheme is showing. */

@@ -46,7 +46,7 @@ that keep it one table:
 ## Consequences
 
 - Nearly twice the entries to review, and a larger surface for misclassification. Each
-  contestable call carries a one-line note in its entry, as CLAUDE.md asks.
+  contestable call carries a one-line note in its entry, as ARCHITECTURE's rules ask.
 - A card for Rails, Laravel, Django, FastAPI, Go or Rust has real content, not just a
   language badge.
 - The map describes what exists, not what ranks. Nine fixtures show that mapped isn't the
@@ -61,5 +61,5 @@ that keep it one table:
 - The unmapped log shows a head technology we missed appearing across many repos.
   Add it.
 - Review of the map becomes the bottleneck on shipping. Cut back toward the ecosystems the
-  fallback plan keeps (ROADMAP: JS/TS and Python first).
+  fallback plan keeps: JS/TS and Python first.
 - An entry proves wrong on a real card twice. Reclassify it and note why in the entry.

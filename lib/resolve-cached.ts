@@ -16,7 +16,7 @@ import type { StackDoc } from "@/lib/stack-map/types";
 export type ResolveDeps = {
   cache: Cache;
   // Absent means no GITHUB_TOKEN. See CardDeps for why this is a factory: constructing a
-  // client starts the resolve deadline. GOTCHAS 042.
+  // client starts the resolve deadline.
   createClient: (() => GitHubClient) | undefined;
   /**
    * Called immediately before a resolve that will cost GitHub budget, and not at all on a
@@ -97,7 +97,7 @@ export async function resolveCached(deps: ResolveDeps, owner: string, repo: stri
   countUnmapped(doc.unmapped);
   await cache.setDoc(hash, doc);
   // The pointer is written last, so it never names a doc that isn't there yet. It carries
-  // the canonical owner and repo, because the key is the request lowercased. GOTCHAS 040.
+  // the canonical owner and repo, because the key is the request lowercased.
   await cache.setPointer(owner, repo, {
     kind: "ok",
     owner: doc.owner,

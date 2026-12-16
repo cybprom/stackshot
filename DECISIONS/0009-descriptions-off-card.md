@@ -36,7 +36,7 @@ slightly instead of leaving a hole in the card.
 - The card carries less information and relies harder on the layering to communicate. That
   raises the stakes on the gutter labels being legible.
 - Descriptions still need writing for the site, but they are no longer blocking the card.
-  They are the first thing cut if Milestone 3 runs long (see ROADMAP fallbacks).
+  They are the first thing cut if Milestone 3 runs long.
 - The site now has a reason to exist beyond being a form, which slightly improves the
   case for the one page.
 

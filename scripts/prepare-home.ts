@@ -46,7 +46,7 @@ async function main(token: string, only?: string) {
 
   for (const ref of refs) {
     const [owner = "", repo = ""] = ref.split("/");
-    // A dev tool on a laptop, so production's 4s deadline does not apply. GOTCHAS 027.
+    // A dev tool on a laptop, so production's 4s deadline does not apply.
     const client = createGitHubClient({ token, deadline: AbortSignal.timeout(60_000), perFetchMs: 30_000 });
     const result = await resolve(client, owner, repo);
 
@@ -82,7 +82,7 @@ async function main(token: string, only?: string) {
   // The intro card's PNGs are rendered at build from the doc this just replaced, so until
   // the next build they are the previous stack. The plate shows the HTML from the new doc
   // and crossfades to bytes from the old one — two different cards, and on the site they
-  // are two different heights. GOTCHAS 063.
+  // are two different heights.
   console.log("Run `pnpm build` to re-render the intro card's PNGs from this data.");
 }
 

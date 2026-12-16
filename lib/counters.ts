@@ -81,7 +81,7 @@ export function countBug(kind: string, error: unknown, context: Record<string, u
 /**
  * A cold resolve, with the API calls it cost and where the time went. Logged only when one
  * happens, so its absence is the evidence that a request was served from cache. I6 caps
- * `calls` at 2. The phase breakdown is what makes a timeout actionable. GOTCHAS 042.
+ * `calls` at 2. The phase breakdown is what makes a timeout actionable.
  */
 export function countResolve(
   owner: string,

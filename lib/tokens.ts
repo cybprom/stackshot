@@ -14,7 +14,7 @@ export type Theme = "light" | "dark";
 // 2: Tiles stopped being a stand-in. 3: Terminal did. 4: four text runs state their line
 // box in px instead of taking Satori's font default, so the HTML preview can land on the
 // same line. No layout moved — every card is the same height and the glyphs shifted by a
-// fraction of a unit. GOTCHAS 052.
+// fraction of a unit.
 export const RENDER_VERSION = 4;
 
 export const COLORS: Record<Theme, Record<string, string>> = {
@@ -63,7 +63,7 @@ export const SPACE = [4, 8, 12, 16, 24, 32, 48, 64] as const;
 
 export const CARD = {
   width: 1200,
-  // 800, not 750 — the rule-weight floor pushed the vertical budget over. GOTCHAS 012.
+  // 800, not 750 — the rule-weight floor pushed the vertical budget over.
   height: 800,
   padding: 32,
   // Off-scale by necessity: derived from the rotated label's cap height.
@@ -91,7 +91,7 @@ export const CARD = {
  *
  * Five across is the load-bearing number: 5×208 + 4×16 = 1104 against 1132 units of
  * content width. Anything that moves `border`, `CARD.padding` or `gap` has to re-check it
- * rather than trust the proportion. GOTCHAS 048.
+ * rather than trust the proportion.
  */
 export const TILES = {
   /**
@@ -133,7 +133,7 @@ export const TERMINAL = {
   // Between layer rows. 12 left the box glyphs 3 units apart — their ink is 51 units
   // tall against a 42-unit line box, so the stems read as one broken line rather than as
   // four branches. 24 gives 15. The alternative was a continuous trunk, which needs a
-  // `│` per wrapped line and breaks on exactly the dense cards. GOTCHAS 051.
+  // `│` per wrapped line and breaks on exactly the dense cards.
   rowGap: 24,
   labelWidth: 240,
   // About one space of Commit Mono at 30, on the spacing scale.
@@ -158,7 +158,7 @@ export const PREVIEW = {
 } as const;
 
 /**
- * Commit Mono ships 400 and 700 only, and the scale is built on that. GOTCHAS 014.
+ * Commit Mono ships 400 and 700 only, and the scale is built on that.
  *
  * **A line height the preview has to match is written in px, not as a ratio.** Satori
  * rounds every line box to a whole unit and a browser does not, so a shared 1.2 at 24
@@ -166,7 +166,7 @@ export const PREVIEW = {
  * all takes the *font's* default in each engine, which is 26 in Satori and 22.4 in Chrome.
  * The px values below are the ones Satori already produces, so stating them moved no
  * rendered bytes. `card/owner` and `card/meta` render at 26 and 18, which is what they
- * have always done, and DESIGN's table now says so. GOTCHAS 052, ADR-0032.
+ * have always done, and DESIGN's table now says so. ADR-0032.
  */
 export const TYPE = {
   display: { size: 64, family: "Archivo", weight: 600, lineHeight: 1.0, tracking: -0.02 },
@@ -176,18 +176,18 @@ export const TYPE = {
   overflow: { size: 22, family: "Commit Mono", weight: 400, lineHeight: 1.1, tracking: 0.02 },
   gutter: { size: 18, family: "Commit Mono", weight: 700, lineHeight: 1.0, tracking: 0.18 },
   // Tiles. Archivo past its "the repo name, and nothing else" rule, and 700 because 600
-  // reads visibly light at 64 units. ADR-0030, GOTCHAS 047.
+  // reads visibly light at 64 units. ADR-0030.
   symbol: { size: 64, family: "Archivo", weight: 700, lineHeight: 1.0, tracking: -0.03 },
   // 6.7px in the GitHub apps, below DESIGN's legibility floor and deliberately so: the
   // symbol carries the card at thumbnail size and the name is for up close. ADR-0029.
   tileName: { size: 23, family: "Archivo", weight: 400, lineHeight: "26px", tracking: 0 },
   legend: { size: 24, family: "Archivo", weight: 400, lineHeight: "29px", tracking: 0 },
-  // Terminal. The design's 600s become 700, which is all Commit Mono ships (GOTCHAS 047).
+  // Terminal. The design's 600s become 700, which is all Commit Mono ships.
   prompt: { size: 24, family: "Commit Mono", weight: 400, lineHeight: "29px", tracking: 0 },
   terminalName: { size: 36, family: "Commit Mono", weight: 700, lineHeight: "43px", tracking: 0 },
   // `item`'s size, deliberately: Terminal has no symbols, so these names are the whole
   // card and the 8.75px floor applies to them. The design's 27 is 7.8px in the GitHub
-  // apps. Doubling preserves proportion, not legibility — GOTCHAS 048's lesson again.
+  // apps. Doubling preserves proportion, not legibility.
   tree: { size: 30, family: "Commit Mono", weight: 400, lineHeight: "42px", tracking: 0 },
   meta: { size: 16, family: "Commit Mono", weight: 400, lineHeight: "18px", tracking: 0.04 },
   // The error card's second line. `version`'s size, but its own step: `card/version` is an

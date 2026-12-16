@@ -64,7 +64,7 @@ export const DEFAULT_LAUNCH_STYLE: LaunchStyle = isLaunchStyle(DEFAULT_STYLE)
  * There is deliberately no `resolveTheme` here. **System is answered by a media query in
  * CSS**, never by script: a script cannot run before the first paint, so resolving it in
  * JavaScript renders the light card and corrects it a frame later. The labels live in
- * `lib/site.ts` with every other site string. GOTCHAS 056.
+ * `lib/site.ts` with every other site string.
  */
 export const THEME_MODES = ["system", "light", "dark"] as const;
 
@@ -107,7 +107,7 @@ export function family(name: CardFamily): string {
 /**
  * How far each text run sits lower in the PNG than in a browser, in card units, measured
  * against the rendered bytes. Line boxes already agree; this is where the two engines put
- * the glyphs inside one. Without it the small text hops at the crossfade. GOTCHAS 065.
+ * the glyphs inside one. Without it the small text hops at the crossfade.
  */
 export const BASELINE_NUDGE = { display: 1, version: 0.5, tileName: 2, legend: 2, tree: 1, tilesMeta: 2, terminalMeta: 1 } as const;
 

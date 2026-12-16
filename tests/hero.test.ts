@@ -64,7 +64,7 @@ describe("the panel", () => {
     expect(PANEL_WIDTH.closed - PANEL_COLUMN.closed).toBe(PANEL_PAD * 2);
   });
 
-  /** A column sized from the opening panel measures zero on the frame it mounts. GOTCHAS 060. */
+  /** A column sized from the opening panel measures zero on the frame it mounts. */
   it("derives the card's column without reference to the opening panel", () => {
     const css = panelCardWidth();
     expect(css).not.toContain("%");

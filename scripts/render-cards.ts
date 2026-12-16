@@ -43,7 +43,7 @@ async function main(outDir: string, style: ServedStyle) {
     }
   }
 
-  // The two shapes GOTCHAS 039 broke on: 100 characters is what GitHub allows, and a name
+  // The two names that once broke the header: 100 characters is what GitHub allows, and a name
   // with no hyphens or dots has no break opportunity at all.
   const base = await fixtureDoc("Grandbusta__spyde");
   const LONG_NAMES = {

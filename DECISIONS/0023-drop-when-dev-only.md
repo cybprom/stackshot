@@ -10,8 +10,8 @@ spyde, Tailwind from laravel and MkDocs from uv — all three genuinely those pr
 frontends. But next.js still shows Firebase, Datadog, OpenTelemetry and Vercel's SDKs,
 which are integration-test fixtures in its root `devDependencies`.
 
-Reading every dev-only, non-tooling entry in the nine fixtures (thirteen in total, GOTCHAS
-036) showed the distinction is a property of the **technology**, not of the manifest:
+Reading every dev-only, non-tooling entry in the nine fixtures (thirteen in total)
+showed the distinction is a property of the **technology**, not of the manifest:
 
 - Tailwind, Sass, VitePress and MkDocs are never runtime dependencies of anything.
   `devDependencies` is simply where they live, so dev scope says nothing about their role.

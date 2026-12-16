@@ -7,7 +7,7 @@ import { FONTS } from "@/lib/render/fonts";
 /**
  * A number, or `"content"` for Satori to size the canvas to the tree. Spelled rather than
  * left as `undefined`, because a default parameter turns `undefined` back into 800 and
- * every content-height card would silently render clipped. GOTCHAS 050.
+ * every content-height card would silently render clipped.
  */
 export type CardHeight = number | "content";
 

@@ -3,7 +3,7 @@ import { z } from "zod";
 /**
  * GitHub's hourly allowance, per bucket, as last seen on a real response. Read from the
  * `x-ratelimit-*` headers and never from `/rate_limit`, which reported zero usage while the
- * headers moved. GOTCHAS 025.
+ * headers moved.
  */
 export const BUCKETS = ["core", "graphql"] as const;
 export type Bucket = (typeof BUCKETS)[number];

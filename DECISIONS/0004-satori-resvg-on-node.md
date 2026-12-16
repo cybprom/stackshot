@@ -49,8 +49,6 @@ is CDN-cached and Camo caches it again on top.
   flexbox. Milestone 0 verifies the rotated gutter renders.
 - `@resvg/resvg-js` must resolve the right native binary on Vercel's runtime. Verify in
   Milestone 0, not later.
-- The public writeup's angle changes from "generating images at the edge" to "designing an
-  image that survives GitHub's image proxy", which is the better post anyway.
 
 ## What would make us revisit
 

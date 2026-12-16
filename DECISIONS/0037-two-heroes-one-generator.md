@@ -8,7 +8,7 @@
 
 Phase 5 step 5 builds page designs A (Playground) and C (Gallery wall) to be compared
 live, with an env var picking the live one and `?layout=` previewing the other. One is
-deleted at step 7. ROADMAP's rule for the step is that the generator, preview, snippet,
+deleted at step 7. The rule for the step is that the generator, preview, snippet,
 technology index and footer are identical in both and **only the hero differs**.
 
 That rule is easy to state and easy to break, because the generator did not exist as

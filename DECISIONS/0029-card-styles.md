@@ -3,7 +3,7 @@
 **Status:** Accepted
 **Date:** 2026-09-29
 **Supersedes:** DESIGN.md SELF-CRITIQUE #2 (colour-coded layers), DESIGN.md COLOR's
-"one accent, nothing else", CLAUDE.md's "custom themes" scope line
+"one accent, nothing else", the "custom themes" scope line
 
 ## Context
 
@@ -17,7 +17,7 @@ naming them is most of the point of this record.
 
 ## The three reversals
 
-**1. "No custom themes" was an explicit scope line.** CLAUDE.md lists custom themes among
+**1. "No custom themes" was an explicit scope line.** ARCHITECTURE's scope rules listed custom themes among
 the things that "do not get built, prototyped, or accommodated for later", and instructs
 that a task appearing to require one should stop rather than build toward it. A style
 switcher is not a theme editor — there is a fixed, curated set and no user-supplied

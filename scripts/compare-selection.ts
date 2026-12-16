@@ -1,5 +1,5 @@
-// M1 step 5 tool: cards for every fixture under each candidate nested-pool ordering
-// (GOTCHAS 024), with and without the candidate drop rule, as text and as JSON for the
+// M1 step 5 tool: cards for every fixture under each candidate nested-pool ordering,
+// with and without the candidate drop rule, as text and as JSON for the
 // comparison page. Uses each fixture's recorded
 // tree (no API calls); manifests a recording didn't select are fetched from raw at the
 // same pinned commit and cached. Usage: pnpm tsx scripts/compare-selection.ts <cacheDir>

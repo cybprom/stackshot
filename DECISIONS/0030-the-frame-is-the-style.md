@@ -14,7 +14,7 @@ Phase 2 built the first card style that is not the Datasheet, and two questions 
 answer in the existing records.
 
 **Where does the Tiles symbol come from at render time?** It is a field on `MapEntry`, and
-`lib/render/` may not import `lib/stack-map` — CLAUDE.md puts it plainly: the renderer
+`lib/render/` may not import `lib/stack-map` — ARCHITECTURE's rules put it plainly: the renderer
 takes a `StackDoc` and nothing else.
 
 **How much of the Datasheet's chrome is "shared"?** ADR-0029 says every style shares the
@@ -107,7 +107,7 @@ an edge. Nothing on this card encodes with line weight.
 - **The error card keeps the Datasheet's frame whatever style was requested.** It is the
   same object with different content (ADR-0007), and a failing repo has no layers to tile.
   Tiles is the default and `card-*.png` is pinned to it, so this is the frame most failing
-  embeds would show — **a launch blocker, recorded as one in ROADMAP**, not an open
+  embeds would show — **a launch blocker**, not an open
   question. Phase 5 either gives `renderErrorCard` the style or states in ADR-0007 that
   the error card is deliberately one object whatever was asked for.
 

@@ -36,7 +36,7 @@ README is self-debugging. A broken-image icon is not.
   card in a README would be alarming and out of proportion.
 - Error responses need a short `s-maxage` (10 minutes) rather than the 24h of a success,
   so a transient failure or a newly-public repo recovers quickly.
-- This inverts the usual instinct, so it needs to be stated loudly in `CLAUDE.md` or it
+- This inverts the usual instinct, so it needs to be stated loudly as an invariant (I5) or it
   will be "fixed" by a future contributor.
 
 ## What would make us revisit

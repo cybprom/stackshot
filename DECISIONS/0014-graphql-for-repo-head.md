@@ -15,7 +15,7 @@ SHA". Written that way, it can't be built:
   not tree SHAs.
 
 So no pair of REST calls returns metadata, a commit to pin raw to, and the full tree. The
-gap was found while planning Milestone 1 step 1, before any code was written. GOTCHAS 023.
+gap was found while planning Milestone 1 step 1, before any code was written.
 
 ## Options considered
 
@@ -51,7 +51,7 @@ truncated trees (the old `/contents` fallback would have broken I6).
 - **`/rate_limit` can't be trusted for this.** During the same measurement, its body
   reported `used: 0` for both buckets while the response headers showed 20+ used. The M4
   budget guard must read the `x-ratelimit-*` headers on real responses, or `rateLimit
-  { remaining }` from the query, which call 1 now returns anyway. GOTCHAS 025.
+  { remaining }` from the query, which call 1 now returns anyway.
 - **GraphQL reports failure in a 200 body.** A missing repo is HTTP 200 with
   `repository: null` and an `errors[].type` of `NOT_FOUND`. Rate limits can arrive as
   `RATE_LIMITED` in the body. The client maps errors from the body, never from `res.ok`.

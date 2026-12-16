@@ -119,7 +119,7 @@ The rule in one sentence: **only route handlers construct a network client.**
 holds the denied-segment and dot-directory filters, which selection and detection have to
 agree on: a repo is a monorepo if selection would consider two of its `package.json` files,
 and a second copy of that list would drift. It is pure, imports nothing, and does no I/O,
-so neither boundary weakens. GOTCHAS 044.
+so neither boundary weakens.
 
 `lib/card-text` holds the strings every style says — the domain line, the star-count
 rounding, the layer names. It is render-free so the site's HTML preview says them
@@ -190,7 +190,7 @@ Datadog and Emotion as devDependencies (it tests integrations against them), and
 rank like the stack. Detectors set scope where the manifest says it: npm `devDependencies`,
 Python dev extras and PEP 735 and Poetry groups, Cargo `dev-`/`build-dependencies`, composer
 `require-dev`. Workflows are CI, so dev. Dockerfile and compose are runtime. go.mod has no
-split, and Gemfile groups aren't tracked, so both default to runtime (GOTCHAS 030).
+split, and Gemfile groups aren't tracked, so both default to runtime.
 
 Normalization uses it twice:
 - A frontend, backend or infra entry backed **only** by dev signals ranks below every
@@ -229,7 +229,7 @@ commit to pin to (ADR-0014).
 5. Remaining `package.json` files **and nested language manifests** (`pyproject.toml`,
    `requirements.txt`, `go.mod`, `Cargo.toml`, `Gemfile`, `composer.json` below the root)
    in one pool, shallowest path first, ties by code-unit path order. Without nested language
-   manifests, a Python backend beside a JS frontend never gets read. GOTCHAS 026.
+   manifests, a Python backend beside a JS frontend never gets read.
 
 Paths are skipped if any directory segment is `node_modules`, `examples`, `example`,
 `fixtures`, `test`, `tests`, `__tests__`, `e2e`, `samples`, `demo`, `templates`, `bench` or
@@ -238,7 +238,7 @@ vercel/next.js gives every remaining slot to `examples/`, which sorts before `pa
 `docs/` is deliberately allowed. Dot-prefixed directories (`.github`, `.devcontainer`,
 `.changeset`) are also out of the nested pool; otherwise `.github/package.json` wins on sort
 order alone. Workflows keep their own rule. Whether depth should lead the ordering at all is
-open until step 5. GOTCHAS 024.
+open until step 5.
 
 **Timeouts.** Every GitHub and raw fetch has a 2.5s timeout inside a 4s resolve deadline,
 so the ~2.4s cold render measured in M0 still fits under 8s. That 8s is our working
@@ -403,8 +403,7 @@ ten minutes.
 `cache-control` and passes it through to the reader, so propagation delay is the remaining
 TTL of whatever it already holds — a number we set. `PURGE` against a Camo URL also works.
 Embedded cards are **not** immutable, and the planned README limitation is not needed. The
-downstream value is a product parameter, deferred to Milestone 2. See ADR-0013 and
-GOTCHAS 008.
+downstream value is a product parameter, deferred to Milestone 2. See ADR-0013.
 
 There is also a **Fastly layer in front of Camo**, so the real chain is origin → Vercel edge
 → Fastly → Camo → browser. Four caches, not two.
@@ -445,7 +444,7 @@ These hold at all times. A change that breaks one requires an ADR.
 
 | Failure | Detection | Response |
 |---|---|---|
-| Owner or repo is not a legal GitHub name | `lib/repo-ref` at the route, before any call | `not_found` card, **zero API calls**. Also keeps a glyph no shipped font covers out of the header, and `.`/`..` out of a raw path. It accepts any **case**, because GitHub does: the pointer is keyed on the request lowercased — the lookup precedes call 1, so a canonical key would miss and spend budget — while the card displays the canonical owner/name from the response. GOTCHAS 040 |
+| Owner or repo is not a legal GitHub name | `lib/repo-ref` at the route, before any call | `not_found` card, **zero API calls**. Also keeps a glyph no shipped font covers out of the header, and `.`/`..` out of a raw path. It accepts any **case**, because GitHub does: the pointer is keyed on the request lowercased — the lookup precedes call 1, so a canonical key would miss and spend budget — while the card displays the canonical owner/name from the response. |
 | Repo not found / private | GraphQL **200** with `repository: null` + `NOT_FOUND` — read the body, not the status | Error card: "Repo not found or private" · negative cache 10m |
 | Empty repo | `defaultBranchRef: null` | `empty_repo` → the no-manifests error card |
 | Trees response `truncated: true` | Flag in response | Top up with the root entries from call 1 (no extra call); mark doc `partial` |
@@ -453,7 +452,7 @@ These hold at all times. A change that breaks one requires an ADR.
 | Every signal unmapped | Empty `StackDoc.layers` | Error card; log all ids — this is the backlog |
 | GitHub rate limit exhausted | 403/429 + `x-ratelimit-remaining: 0`, or GraphQL `RATE_LIMITED` | Serve last-known card from KV if present, else error card · alert |
 | Secondary rate limit | 403/429 + `retry-after` | Same as above; `resetAt` from `retry-after` |
-| GitHub or raw hangs | Per-fetch 2.5s / resolve 4s deadline | `timeout` → error card, well inside the 8s estimate · **transient**: 60s negative cache, not 10m (ADR-0027) · phase timings are logged so the failing limit is identifiable (GOTCHAS 042) |
+| GitHub or raw hangs | Per-fetch 2.5s / resolve 4s deadline | `timeout` → error card, well inside the 8s estimate · **transient**: 60s negative cache, not 10m (ADR-0027) · phase timings are logged so the failing limit is identifiable |
 | A code path exceeds the call budget | `BudgetExceededError` **thrown** — a bug, not a GitHub failure | Passes through `lib/` untouched; the route's top-level catch logs it on a separate bug counter (not the failure-by-reason counts) and renders an error card, so I5 holds |
 | Satori throws on a glyph | Exception in render | Error card; log the package name and the glyph |
 | `raw.githubusercontent.com` throttles | Non-200 (not 404) or timeout on raw fetch | Fall back to `/git/blobs` (costs API budget, raises that request's ceiling to 8); skipped once the deadline has passed |
@@ -468,7 +467,7 @@ as an open proxy until proven otherwise.
 
 - A classic PAT gives 5,000 REST requests/hour and, separately, 5,000 GraphQL points/hour.
   A cold resolve costs 1 of each, so that is ~5,000 cold resolves/hour, before any
-  caching. Read the budget from response headers, not `/rate_limit` (GOTCHAS 025). Caching should make the real number an order of
+  caching. Read the budget from response headers, not `/rate_limit`. Caching should make the real number an order of
   magnitude lower.
 - Per-IP limit on `POST /api/resolve`: 20/hour. The site is the only legitimate caller.
 - The PNG route is not IP-limited in the normal case (Camo is a small set of IPs and
@@ -513,3 +512,28 @@ Mitigations, both required:
   failure and the fix is a pre-warm, not a queue.
 - **No edge runtime.** `@resvg/resvg-js` is a native binary. Everything is CDN-cached
   anyway, so edge buys nothing. See ADR-0004.
+
+## Scope and rules
+
+The rules the ADRs cite, kept here so they hold for anyone working on the code.
+
+**Out of scope**, not built, prototyped or accommodated for later: user accounts, saved
+cards, private repos, comparison mode, an iframe embed, a public API, and any CMS for the
+stack map. Styles are a fixed, curated set chosen in the URL (ADR-0029); there is no theme
+editor and no user-supplied value. Analytics is bounded by ADR-0012: counters, a weekly
+embed count and page views behind a secret, with no dashboard, funnels or third-party
+product analytics.
+
+**Rules for the code:**
+
+- Never parse a lockfile. A dependency that only appears there is transitive, and noise.
+- A detector is a pure function, `(fileContents, path) => RawSignal[]`, with no I/O.
+  `paths.ts` takes `(paths)` because it reads presence, not contents.
+- Every external boundary (URL input, GitHub responses, cache reads) is validated with Zod.
+- Errors inside `lib/` are typed results, never thrown. Throwing is for programmer error.
+- The card is inline styles inside Satori, which does not run Tailwind. The site uses
+  Tailwind with the project's tokens only: no default colour, radius or shadow.
+- Each contestable classification in `lib/stack-map/` carries a one-line note saying why.
+- No new dependency without a stated reason. The surface is small on purpose; state
+  libraries, query caches and animation libraries are not used.
+- Tests run on committed fixtures, never the network.

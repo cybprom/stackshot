@@ -18,7 +18,7 @@ import HASHES from "@/tests/fixtures/render-hashes.json";
  *
  * Verified 2026-09-27 to be platform-independent: the deployed Linux x64 function and a
  * local macOS arm64 render produced byte-identical output for the same doc, so any
- * machine is a valid authority for these hashes. GOTCHAS 043.
+ * machine is a valid authority for these hashes.
  */
 const HOW_TO_FIX = [
   "",

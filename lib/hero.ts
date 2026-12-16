@@ -14,7 +14,7 @@ export const PANEL_PAD = 40;
 
 /**
  * The card column's width, from the viewport rather than the panel: the panel is still
- * opening when the card mounts, and a column sized from it measures zero. GOTCHAS 060.
+ * opening when the card mounts, and a column sized from it measures zero.
  */
 export const panelCardWidth = (): string =>
   `calc(min(${PANEL_WIDTH.open}px, 100vw - ${PANEL_PAD * 2}px) - ${PANEL_PAD * 2 + PANEL_COLUMN.open + PANEL_GAP}px)`;

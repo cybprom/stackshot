@@ -1,7 +1,7 @@
 # Site directions — design handoff
 
-Three directions for the whole site, drawn at 1440px desktop width. Only one gets built;
-ROADMAP records which. Each `.dc.html` is plain HTML with inline styles and a small
+Three directions for the whole site, drawn at 1440px desktop width. Only one gets built:
+C, the gallery wall (ADR-0039). Each `.dc.html` is plain HTML with inline styles and a small
 logic class at the bottom, so every value and timing is exact.
 
 | File | Direction | In one line |

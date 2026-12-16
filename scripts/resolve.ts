@@ -16,7 +16,7 @@ if (!owner || !repo || !token) {
 }
 
 async function main(owner: string, repo: string, token: string) {
-  // A dev tool: local latency isn't Vercel's, so the 4s production deadline doesn't apply. GOTCHAS 027.
+  // A dev tool: local latency isn't Vercel's, so the 4s production deadline doesn't apply.
   const client = createGitHubClient({ token, deadline: AbortSignal.timeout(60_000), perFetchMs: 30_000 });
   const started = performance.now();
   const result = await resolve(client, owner, repo);

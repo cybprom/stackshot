@@ -91,7 +91,7 @@ describe("nothing is laid out past the canvas", () => {
     }
   });
 
-  // Without this the suite above could pass on a metric that never moves. GOTCHAS 041.
+  // Without this the suite above could pass on a metric that never moves.
   it("detects an overflow when there is one", async () => {
     const doc = await fixtureDoc("mastodon__mastodon");
     expect(await deepestBottom(Card({ doc, theme: "light" }), 600)).toBeGreaterThan(600);
@@ -100,8 +100,7 @@ describe("nothing is laid out past the canvas", () => {
 
 /**
  * A rotated gutter label is absolutely positioned, so it overlaps its neighbour silently
- * while every overflow check still passes — GOTCHAS 021 named this the thing to assert
- * against and noted that nothing did.
+ * while every overflow check still passes, so it needs an assertion of its own.
  *
  * Satori reports the label's geometry *before* rotation, so its **width** is the height it
  * needs once rotated. That is the half that moves with the font, the size and the tracking,
@@ -161,7 +160,7 @@ describe("every band clears its rotated gutter label", () => {
     const labels = await labelLengths(Card({ doc: worstCaseDoc(), theme: "light" }), CARD.height, GUTTER_LABELS);
     const worst = labels.reduce((a, b) => (b.needs > a.needs ? b : a));
     expect(worst.label).toBe("FRONTEND");
-    // The per-band margin behind GOTCHAS 021's "+71 units of chrome" figure: at four
+    // The per-band margin behind the "+71 units of chrome" figure: at four
     // layers the band is 127.75 and FRONTEND measures 110, so 17.75 each, 71 in total.
     expect(bandHeight(4) - worst.needs).toBeCloseTo(17.75, 1);
   });

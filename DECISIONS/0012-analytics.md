@@ -11,7 +11,7 @@ advertises the tool. Knowing whether that is working requires some measurement.
 The constraint is that **the primary channel is structurally unmeasurable**. GitHub proxies
 every README image through Camo, which fetches once and serves every subsequent reader from
 its own infrastructure. Our server is never hit by a reader. There is no referer, no user
-agent, no per-view count, and no way to construct one. See ADR-0003 and GOTCHAS 001.
+agent, no per-view count, and no way to construct one. See ADR-0003.
 
 So the question is not "which analytics tool" but "what can honestly be counted".
 
@@ -19,8 +19,8 @@ So the question is not "which analytics tool" but "what can honestly be counted"
 
 **A — No analytics at all.**
 Zero work, keeps the project small. But it leaves the one question the project exists to
-answer ("is anyone embedding this?") permanently unanswered, and it gives the public
-writeup no numbers.
+answer ("is anyone embedding this?") permanently unanswered, and leaves any public claim
+with no numbers.
 
 **B — A third-party product analytics tool (PostHog, GA, Plausible).**
 Dashboards, funnels, retention. All of it measures the _site_, which is the part that
@@ -65,7 +65,7 @@ Exposed via `GET /api/stats` returning JSON behind a shared secret. No dashboard
 
 ## Consequences
 
-- **View counts will never exist**, and the README, the writeup, and any future claim about
+- **View counts will never exist**, and the README and any future claim about
   reach must say so rather than estimating. This is a constraint to state plainly, not to
   work around.
 - Counters are approximate by design: they miss CDN-served responses entirely, so "resolves"
@@ -76,7 +76,7 @@ Exposed via `GET /api/stats` returning JSON behind a shared secret. No dashboard
 - No consent banner is required, because nothing identifies a person and nothing is stored
   client-side.
 - Scope creep risk is high here — analytics is the classic place a weekend project grows a
-  dashboard. `CLAUDE.md` names the boundary explicitly.
+  dashboard. ARCHITECTURE's scope rules name the boundary explicitly.
 - Budget: ~1 hour, in Milestone 4.
 
 **One unverified idea, deferred to roughly two weeks post-launch:** Camo refetches an image
@@ -88,10 +88,10 @@ This was originally scoped as a Milestone 0 step. It cannot be tested there. Cam
 under traffic, and the spike's embed sits in a throwaway repo nobody visits, so there is
 nothing to trigger a refetch and no pattern to recognize; borrowing a busy repo would
 measure that repo rather than the mechanism. The test needs our own cards embedded in real
-READMEs first, which is why it waits until a couple of weeks after launch. See GOTCHAS 013.
+READMEs first, which is why it waits until a couple of weeks after launch.
 
 It remains an input to this ADR, not a new decision — if the pattern turns out to be
-illegible, the idea is dropped and noted in GOTCHAS, exactly as before.
+illegible, the idea is dropped and noted here, exactly as before.
 
 ## As built, 2026-11-11
 
@@ -105,7 +105,7 @@ own refusals are `refused_per_ip` and `refused_budget`, apart from GitHub's
 anyone can post to, so they are a floor on intent rather than an audit. `/api/stats`
 takes the secret as `?key=` so it opens in a browser.
 
-**Expanded by the author, the same day**, against CLAUDE.md's "do not expand them", on the
+**Expanded by the author, the same day**, against the scope rule's "do not expand them", on the
 argument that a count not collected cannot be recovered later. Both additions are bounded
 and each answers a named question:
 

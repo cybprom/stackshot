@@ -2,7 +2,7 @@
 
 Header in force: cache-control: public, max-age=300
 Origin flipped v1 -> v2 at T0. Polling both ttl Camo URLs.
-Summarised in GOTCHAS 008; decision in ADR-0013.
+Decision in ADR-0013.
 
 ```
 === step 6 log, started 2026-09-21T04:14:47Z ===

@@ -31,7 +31,7 @@ export function isProduction(): boolean {
  * holds the **production** credentials, so without this a card rendered by `next dev` on
  * a laptop lands under the key production serves — and a half-finished design experiment
  * would go out to strangers for the 30-day TTL. Vercel sets VERCEL_ENV on every
- * deployment; its absence means a local process. GOTCHAS 043.
+ * deployment; its absence means a local process.
  */
 export function deployEnv(): string {
   return process.env.VERCEL_ENV ?? "local";

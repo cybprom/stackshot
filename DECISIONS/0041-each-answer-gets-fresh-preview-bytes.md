@@ -10,7 +10,7 @@ The author generated vercel/next.js twice. The first try failed, and the card ro
 the error card with `max-age=60, s-maxage=60`, as ADR-0027 intends. The second try
 resolved, so the page drew the HTML card, and then crossfaded to the same PNG URL. The
 browser, or the CDN, still held the error card from a minute ago, so a working repo ended
-on its own error card. GOTCHAS 070.
+on its own error card.
 
 The preview had been using the snippet's exact URL on purpose: loading the preview warmed
 the CDN entry the README would fetch (M3's pre-warm).
@@ -41,7 +41,7 @@ ignores the query, so the bytes are the same card.
   Redis, so the README's first fetch is a Redis read and no render.
 - Every Generate is a function invocation for its PNGs rather than a possible CDN hit. They
   are Redis reads, and a person clicking Generate is not a volume problem.
-- A genuine error card still shows, and the frame still follows its height (GOTCHAS 063).
+- A genuine error card still shows, and the frame still follows its height.
 
 ## What would make us revisit
 

@@ -4,7 +4,7 @@ import { signal } from "@/lib/detect/signal";
 const GEM = /^\s*gem\s+["']([^"']+)["'](?:\s*,\s*["']([^"']+)["'])?/;
 const RUBY = /^\s*ruby\s+["']([^"']+)["']/;
 
-// `group :development` blocks aren't tracked, so every gem is runtime scope. GOTCHAS 030.
+// `group :development` blocks aren't tracked, so every gem is runtime scope.
 /** Gemfile `gem` lines and the `ruby` directive, by regex. Gemfiles are Ruby code. */
 export function detectRuby(contents: string, path: string): RawSignal[] {
   return contents.split("\n").flatMap((line) => {

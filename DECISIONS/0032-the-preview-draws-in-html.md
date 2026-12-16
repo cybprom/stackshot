@@ -33,8 +33,8 @@ animations.
 **A — Port the design file's pixel values.** The `.dc.html` files are exact, and they are
 the thing that was approved. They are also drawn at 600px, which is the card at half its
 canvas, so every card value would be entered twice at two scales — one of them rounded.
-GOTCHAS 048 and 051 are both the cost of trusting a doubled design number, and this would
-be the third.
+Two earlier bugs, the Tiles grid and Terminal's tree lines, were both the cost of trusting
+a doubled design number, and this would be the third.
 
 **B — Build the preview from the renderer's tokens, at the renderer's scale.** Draw each
 preview at exactly 1200 CSS px with every token value used 1:1, then scale the whole tree
@@ -149,12 +149,12 @@ as a rule being kept.
   responsive in its own right, only smaller.
 - **The drift surfaces are named, and they are spelling differences rather than shaping
   ones.** Satori's `lineClamp` needs `-webkit-line-clamp` in a browser; its
-  `align-items: baseline` means a shared bottom edge where a browser means the first line
-  (GOTCHAS 055); a line box written as a ratio can never agree, because Satori rounds it
-  (GOTCHAS 052); and the font family in `TYPE` is Satori's registered name, so the preview
+  `align-items: baseline` means a shared bottom edge where a browser means the first line;
+  a line box written as a ratio can never agree, because Satori rounds it;
+  and the font family in `TYPE` is Satori's registered name, so the preview
   maps it to the `next/font` variable. **Text shaping itself agrees to about 0.1%** once
   the same files are loaded — an earlier claim of 2.2% here was an instrument drawing in
-  Helvetica (GOTCHAS 053). Where the two engines genuinely disagree, **the preview copies
+  Helvetica. Where the two engines genuinely disagree, **the preview copies
   the renderer**, even where that means the preview's CSS reads oddly. The crossfade finds
   these, and `?draw=html` holds the HTML layer up with the PNG suppressed.
 - **Two renders per generate instead of one**, warming both themes of the chosen style.

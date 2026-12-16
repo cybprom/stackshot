@@ -66,14 +66,14 @@ that logic in two places and let them drift.
 ## The error card is shorter than a real card
 
 Added after the first ten renders were reviewed. At 1200 × 800 the error card was mostly
-empty below its message — the same complaint GOTCHAS 038 records against a one-layer
+empty below its message — the same complaint already made against a one-layer
 success card, on a second surface.
 
 The error card gets a **fixed 1200 × 518** instead, `ERROR_CARD_HEIGHT` derived from the
 chrome and band tokens rather than picked. Fixed rather than dynamic, because unlike a
 success card its content shape never varies: one header, one rule, one band whose height
 is set by the longest rotated gutter label. One constant covers every reason, so none of
-GOTCHAS 038's hard parts — a per-doc height entering the render input, the determinism
+the hard parts of a variable height — a per-doc height entering the render input, the determinism
 test, two-pass measurement — are taken on here.
 
 Width stays 1200, so every type size keeps the display ratios DESIGN measured across the

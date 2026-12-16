@@ -58,7 +58,7 @@ export async function fetchTree(
   return { ok: true, value: { entries: [...entries, ...missingRoot], partial: true } };
 }
 
-// Orders the nested pool (manifests below the root). Open until step 5: GOTCHAS 024.
+// Orders the nested pool (manifests below the root).
 export type NestedOrdering = (candidates: TreeEntry[]) => TreeEntry[];
 const byDepthThenPath: NestedOrdering = (candidates) => candidates;
 
@@ -76,7 +76,7 @@ export function selectManifests(entries: TreeEntry[], orderNested: NestedOrderin
     ...COMPOSE_FILES.flatMap(at).slice(0, 1),
     ...eligible.filter((e) => WORKFLOW.test(e.path)).slice(0, 1),
     // Nested language manifests share the package.json pool, or a Python backend beside
-    // a JS frontend never gets read. ADR-0001, GOTCHAS 026.
+    // a JS frontend never gets read. ADR-0001.
     ...orderNested(eligible.filter((e) => depth(e.path) > 1 && NESTED_MANIFESTS.has(basename(e.path)) && !inDotDir(e.path))),
   ];
   return ordered.slice(0, MANIFEST_BUDGET);

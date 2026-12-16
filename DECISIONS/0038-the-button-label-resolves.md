@@ -30,7 +30,7 @@ by a hook, CSS for everything the library was doing.
 **B.** C is not available — the author asked for it, and the argument for it is real: the
 reading→drawing change is the one moment the page has no other way to show progress.
 
-A is not available either. `motion/react` is Framer Motion, which CLAUDE.md names
+A is not available either. `motion/react` is Framer Motion, which ARCHITECTURE's rules name
 explicitly as out of scope for this project. Nothing in the sketch needs it: the scale on
 press is a CSS transform, and the text is an interval.
 

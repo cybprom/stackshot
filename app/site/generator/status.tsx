@@ -29,7 +29,7 @@ export function GeneratorStatus() {
 
 /**
  * Above the card. Always one line tall, even empty: this line changing height as the
- * phase ended is what made the card jump at the PNG swap. GOTCHAS 065.
+ * phase ended is what made the card jump at the PNG swap.
  */
 export function PlateStatus() {
   const { busy, phase, statusText, drawnMs, reduceMotion } = useGenerator();

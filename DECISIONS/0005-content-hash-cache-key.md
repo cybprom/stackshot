@@ -71,7 +71,8 @@ Two notes on scope:
 - `stack:` and `repo:` are **not** versioned. They hold data, not rendered output, and
   their content is already either content-addressed or short-lived.
 - All three spaces **are** namespaced by deployment (`{VERCEL_ENV}:…`), which is a
-  different problem with a similar shape. See GOTCHAS 043.
+  different problem with a similar shape: `.env.local` holds production's credentials, so
+  without it a local `next dev` would write entries production serves.
 
 ## What would make us revisit
 

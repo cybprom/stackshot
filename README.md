@@ -165,7 +165,7 @@ embed, a public API.
 
 This is a small tool built deliberately small. The reasoning is all committed:
 [`DECISIONS/`](./DECISIONS) says why each choice was made and what would change it, and
-[`GOTCHAS.md`](./GOTCHAS.md) records what went wrong along the way.
+[`ARCHITECTURE.md`](./ARCHITECTURE.md) holds the system and the rules it keeps.
 
 ---
 

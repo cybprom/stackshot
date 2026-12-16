@@ -67,7 +67,7 @@ dominated by the edge.
 - A repo that changes its stack is stale for a day at the edge. For a card that names
   major versions only, that is proportionate: patch and minor bumps change nothing on the
   card at all (ADR-0008).
-- `PURGE` against a Camo URL works (GOTCHAS 008), so there is a manual escape for a
+- `PURGE` against a Camo URL works, so there is a manual escape for a
   specific card. There is no bulk invalidation and we are not building one.
 - The numbers are now in one place in code — the two constants at the top of the card
   route — rather than implied by a mix of defaults. A future change is one edit and this

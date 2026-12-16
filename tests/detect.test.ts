@@ -293,7 +293,7 @@ describe("detectPaths", () => {
     expect(tags(detectPaths(paths))).toEqual(["tool:pnpm", "tool:turborepo"]);
   });
 
-  // GOTCHAS 044: pnpm 10 ships a pnpm-workspace.yaml in single-package repos too, so the
+  // pnpm 10 ships a pnpm-workspace.yaml in single-package repos too, so the
   // file's presence is no longer the claim. Counting has to filter the way selection does.
   it.each([
     ["pnpm-10 single package (our own shape)", ["pnpm-workspace.yaml", "package.json"], false],

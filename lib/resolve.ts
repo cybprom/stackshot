@@ -10,7 +10,7 @@ import { normalize } from "@/lib/normalize";
 /**
  * Per-phase wall-clock, filled in as the resolve runs. "Timed out" does not say which
  * limit to change — the 2.5s per fetch or the 4s overall — so every phase is recorded,
- * on failure as much as on success. GOTCHAS 027, 042.
+ * on failure as much as on success.
  */
 export type Phase = { name: string; ms: number };
 
@@ -27,7 +27,7 @@ export type Resolved = {
   doc: StackDoc;
   // For the KV repo pointer: { sha, stackHash }.
   commitOid: string;
-  // The tree was truncated and topped up from the root listing. GOTCHAS 006.
+  // The tree was truncated and topped up from the root listing.
   partial: boolean;
 };
 

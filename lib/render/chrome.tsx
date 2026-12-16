@@ -8,7 +8,7 @@ type Colors = Record<string, string>;
 // is its own: Tiles has no accent bar, a decorative border and its own radius (ADR-0030).
 // Here the accent bar, header, footer and padding are what leaves the bands ~71u of
 // headroom before a rotated gutter label overlaps its neighbour, so they are one component
-// rather than two copies. GOTCHAS 021.
+// rather than two copies.
 export function SheetFrame({ c, footerRight, children }: { c: Colors; footerRight?: string; children: ReactNode }) {
   return (
     <div
@@ -111,7 +111,7 @@ export function TerminalFrame({ c, theme, children }: { c: Colors; theme: Theme;
  *
  * **Two components and not one returning a fragment.** Satori walks the tree itself and
  * never terminates on a fragment where it expects a flex child — the render hangs rather
- * than failing, so nothing says so. GOTCHAS 058. Keeping them separate also leaves both
+ * than failing, so nothing says so. Keeping them separate also leaves both
  * as direct children of the frame, which is the tree that already shipped.
  */
 export function TerminalPrompt({ repoRef, c }: { repoRef: string; c: Colors }) {
@@ -251,7 +251,7 @@ export function CardHeader({ owner, repo, meta, c, band }: { owner: string; repo
             fontSize: TYPE.owner.size,
             fontWeight: TYPE.owner.weight,
             // Stated, not left to the engine's default: Satori's and a browser's differ,
-            // and the HTML preview has to land on the same line. GOTCHAS 052.
+            // and the HTML preview has to land on the same line.
             lineHeight: TYPE.owner.lineHeight,
             color: c.inkMuted,
           }}
@@ -305,7 +305,7 @@ export function CardHeader({ owner, repo, meta, c, band }: { owner: string; repo
 
 // Rotation about the element's own centre, so the band's flex-derived height is
 // never needed at author time. nowrap/flexShrink keep the label off the 72u wall.
-// See GOTCHAS 004.
+// Satori has no `writing-mode`, and a transform never moves layout, so this is the way.
 export function GutterLabel({ label, ink }: { label: string; ink: string }) {
   return (
     <div

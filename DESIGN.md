@@ -54,7 +54,7 @@ a thing and colour names its group (ADR-0029, ADR-0030).
 
 Two faces, both SIL OFL 1.1, both shipped as TTF from `public/fonts/` and read at module
 scope (invariant I7). **Satori cannot load WOFF2**, and the Commit Mono OTFs carry an `ltag`
-table Satori cannot parse (GOTCHAS 015).
+table Satori cannot parse.
 
 ### Commit Mono
 
@@ -62,7 +62,7 @@ Everything structural: owner, versions, the domain, Terminal's whole card, the e
 text, and data on the site.
 
 - **Ships 400 and 700 only, and every scale is built on that.** There is no 500 or 600. Do
-  not "restore" them (GOTCHAS 014, 045).
+  not "restore" them.
 - Why: a monospace reads as machine-generated on purpose, which is the genre, and versions
   and names align into columns for free.
 - Site fallback: `"Commit Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace`.
@@ -92,13 +92,13 @@ estimated**:
 | GitHub iOS / Android app | ~350px | 0.29 |
 
 **The app column governs.** Anything that must be read has to survive 0.29, which puts the
-practical floor at `card/item`'s 30 units, 8.75px in the apps (GOTCHAS 022).
+practical floor at `card/item`'s 30 units, 8.75px in the apps.
 
 ### Card scale
 
 `TYPE` in `lib/tokens.ts` is the source. **A line height the HTML preview has to match is
 written in px**, because Satori rounds every line box to a whole unit and a browser does
-not (GOTCHAS 052).
+not.
 
 Shared by every style:
 
@@ -123,7 +123,7 @@ Tiles:
 
 `card/tile-name` is 6.7px in the apps, below the floor, on purpose. The symbol carries the
 card at thumbnail size, and the name is for up close (ADR-0029). The symbol is 700 because
-600 reads visibly light at 64 (GOTCHAS 047).
+600 reads visibly light at 64.
 
 Terminal:
 
@@ -134,7 +134,7 @@ Terminal:
 | `card/tree` | Layer rows and items | 30 | Mono 400 | 42px |
 
 `card/tree` is `card/item`'s size because Terminal has no symbols: its item names are the
-whole card, so the floor applies to them (GOTCHAS 048).
+whole card, so the floor applies to them.
 
 Datasheet:
 
@@ -159,7 +159,7 @@ GitHub allows 100 characters. Every style bounds the name (ADR-0031), each in it
   ~30 and 36 past ~48. The counts are a proxy for width, so check rendered output. The
   name may wrap to two lines and needs `wordBreak`, because a name with no hyphens has no
   break opportunity. Past two lines it truncates with an ellipsis. Only a name crafted to
-  be wide reaches that, and the site shows the full name beside the card (GOTCHAS 039).
+  be wide reaches that, and the site shows the full name beside the card.
 - **Terminal** never resizes, because a terminal does not resize its own output. The name
   sits at a fixed 36, clamped to two lines, under a prompt clamped to one. The ellipsis
   reads as a shell truncating a path rather than as damage.
@@ -265,7 +265,7 @@ card in a README would be alarming and wrong.
 **Two bands are pinned rather than following the reader.** The hero and the nav are always
 dark (`.theme-dark`), a room for the wall. The panel is always light (`.theme-light`), so it
 stays the lit object in both schemes. Inside the panel, the previewed card still follows
-the reader or the theme toggle (ADR-0037, GOTCHAS 056). `tests/tokens.test.ts` keeps the
+the reader or the theme toggle (ADR-0037). `tests/tokens.test.ts` keeps the
 repeated values from drifting.
 
 ---
@@ -280,7 +280,7 @@ change the step. Card outer padding is 32 on every style.
 The exceptions are dimensions, not spacing, and each is commented in `lib/tokens.ts`:
 - The Datasheet's gutter is 72, derived from the rotated label's cap height.
 - Tiles' tiles are 208 × 192. **Five across is load-bearing**: 5 × 208 + 4 × 16 = 1104
-  against 1132 units of content width (GOTCHAS 048).
+  against 1132 units of content width.
 - Terminal's label column is 240, which holds `├── frontend` on one line.
 
 On the site, every section shares one column, `.site-grid`: `min(1220px, 100% - 40px)`,
@@ -302,7 +302,7 @@ centred. The hero panel is the only thing wider than its own content, and it is 
 
 **Shadows: none, on every card.** A card in a README sits flat in the page, and Satori's
 shadow support is partial. The tile's top bar is mitred at the corners, and the HTML
-preview draws it with transparent side borders to match (GOTCHAS 065).
+preview draws it with transparent side borders to match.
 
 ### On the site
 
@@ -404,7 +404,7 @@ layer names rotated 90°, reading bottom to top, in tracked-out mono. It is veri
 Milestone 0 (`docs/spike/gutter-comparison.png`). The shape is not obvious, so it is
 pinned: an absolutely positioned wrapper fills the band and centres its child, the label
 rotates about its own centre, and it needs `whiteSpace: nowrap` and `flexShrink: 0` or it
-wraps before rotating (GOTCHAS 004). **FRONTEND is 110 units rotated**, so no band may drop
+wraps before rotating. **FRONTEND is 110 units rotated**, so no band may drop
 below ~110 or the failure looks like a rotation bug.
 
 Everything else stays quiet on every style: no logos, no icons, no texture (ADR-0002).
@@ -463,7 +463,7 @@ in the order frontend, backend, infra, tooling. An empty layer is omitted entire
 ```
 
 - **Rows are 24 apart**, because the box glyphs are taller than their line box and 12 left
-  the stems reading as one broken line (GOTCHAS 051). Items wrap within their row.
+  the stems reading as one broken line. Items wrap within their row.
 - The label column is a fixed 240, so item columns line up down the card.
 - The name is the full `owner/repo`, with language and stars in `ink-muted` on its right.
 
@@ -603,8 +603,7 @@ Build to this without announcing it.
   line names the repo, and a screen reader hears it through a live region. Scrambled text
   is always `aria-hidden`, with the real words beside it.
 - **Two downloads are two links**, because browsers block or prompt on two downloads from
-  one click. Their URLs are path-only, so `download` always saves rather than navigates
-  (GOTCHAS 068).
+  one click. Their URLs are path-only, so `download` always saves rather than navigates.
 
 ---
 
@@ -633,14 +632,14 @@ and `ERROR_COPY`.
 ## SELF-CRITIQUE
 
 For each decision: would I have produced this for a completely different brief? Where the
-answer was yes, it was a default and was changed. This is the record, kept because the
-writeup draws on it. Where a later decision overturned one, it says so.
+answer was yes, it was a default and was changed. This is the record. Where a later
+decision overturned one, it says so.
 
 ### The card, Milestone 0
 
 **1. Canvas 1200 × 630, then 750, then 800.** 1.91:1 is the OpenGraph ratio every image
 tool reaches for, and it has nothing to do with a four-band diagram. 750 then failed when
-every meaningful line rose to the 3-unit floor (GOTCHAS 012). Tiles and Terminal later went
+every meaningful line rose to the 3-unit floor. Tiles and Terminal later went
 to content height, which ends the question for them.
 
 **2. Layers were colour-coded. Changed to rule weight.** Four colours for four categories is

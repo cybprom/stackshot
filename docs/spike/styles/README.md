@@ -23,8 +23,7 @@ takes three lines and the longest one **escapes the tile entirely**, painting ov
 rounded corner. So the clamp is load-bearing, not decorative, and no code-side
 measure-and-truncate is needed.
 
-It clamps without an ellipsis, which is a difference from the repo name's behaviour
-(GOTCHAS 039). It does not matter in practice: across all 225 map entries the longest
+It clamps without an ellipsis, which is a difference from the repo name's behaviour. It does not matter in practice: across all 225 map entries the longest
 `display` is `styled-components` at 17 characters and the median is 6, so two lines is
 never exceeded by real data. The clamp is a guard against a future entry, not a routine
 behaviour. Phase 2's contact sheet renders all 225 and is the check.
@@ -44,11 +43,11 @@ Terminal is not blocked.
 ## 3. What do the designs' font weights cost? One new file
 
 The four styles ask for Archivo 500/700 and Commit Mono 600; we shipped Archivo 400/600
-and Commit Mono 400/700. Resolved by shipping **Archivo Bold** and remapping the rest.
-See GOTCHAS 047.
+and Commit Mono 400/700. Resolved by shipping **Archivo Bold** and remapping the rest:
+Commit Mono's 600s became 700, which is all it ships.
 
 `Archivo-Bold.ttf` is Omnibus-Type v2.001 — byte-checked as TrueType, `usWeightClass` 700,
-**no `ltag` table** (GOTCHAS 015's trap), and the same version string as the Regular and
+**no `ltag` table** (Satori cannot parse one, which is why the fonts are TTF), and the same version string as the Regular and
 SemiBold already committed. Adding it left all 14 committed render hashes byte-identical,
 because nothing asks for 700 yet, so no `RENDER_VERSION` bump.
 
@@ -102,7 +101,7 @@ Five tiles need 1112 units; the design's padding leaves 1108, so it wraps to fou
 and the card grows a row. This is latent in the design file too, which misses it by 2px at
 its 600px draw. Setting the card's padding to **32 — already `CARD.padding`, and on
 DESIGN's spacing scale, where the design's 44 is not** — gives five across. All numbers
-above are at 32, with the three-row cap. GOTCHAS 048.
+above are at 32, with the three-row cap.
 
 
 ---
@@ -193,7 +192,7 @@ ten units of it and bytes within 2%, so ADR-0029's storage arithmetic needed no 
 
 A row costs exactly 208 units — a tile plus a gap — so the three-row cap is a straight
 line rather than an estimate. `tests/tiles.test.ts` pins that, and pins five across, which
-is the number GOTCHAS 048 missed by four units.
+is the number the first Tiles layout missed by four units.
 
 The card is painted on `#FFFFFF` light and `#12171C` dark rather than on `surface`: the
 tints were drawn against white, and on `#EDEEEA` the tooling tint is three points from the
@@ -212,15 +211,15 @@ card and disappears. ADR-0030.
 | pmndrs/zustand | 516 | 109 KB | 651 · 141 KB |
 | github/gitignore | 272 | 51 KB | 443 · 53 KB |
 
-Two numbers were re-derived rather than doubled, which is GOTCHAS 048's rule applied
-twice more. **Tree rows are 30 units, not the design's 27**: 27 is 7.8px in the GitHub
+Two numbers were re-derived rather than doubled: doubling a design keeps its proportions,
+not its legibility. **Tree rows are 30 units, not the design's 27**: 27 is 7.8px in the GitHub
 apps, under DESIGN's 8.75px floor, and unlike Tiles this card has no symbols — the item
 names *are* the card. The fixed label column follows from that size: `├── frontend` is 12
 characters of Commit Mono at 30, so 219 units, and the column is 240.
 
 The row gap is 24 rather than the design's doubled 12, because the box glyphs' ink is 51
 units tall in a 42-unit line box and 12 left the stems 3 units apart — a broken line
-rather than four branches. GOTCHAS 051.
+rather than four branches.
 
 ### The phone check: passed
 

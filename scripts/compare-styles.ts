@@ -16,8 +16,8 @@ import { fixtureDoc } from "@/tests/helpers/fixture-docs";
 
 const THEMES = ["light", "dark"] satisfies Theme[];
 
-// Sparsest, the design's own example, and the densest. The 100-character name is the
-// shape GOTCHAS 039 broke on and the one place the two clamps could disagree.
+// Sparsest, the design's own example, and the densest. The 100-character name once
+// overflowed the header, and is the one place the two clamps could disagree.
 const FIXTURES = ["Grandbusta__spyde", "pmndrs__zustand", "vercel__next.js"];
 const LONG_NAME = "a".repeat(100);
 
@@ -186,7 +186,7 @@ const LAYOUT = `
 :root{--font-archivo:Archivo;--font-commit-mono:"Commit Mono";--w:1100;--scale:calc(var(--w)/${PREVIEW_WIDTH})}
 /* The site's <html> carries Tailwind's \`antialiased\`, so the sheet must too: without it
    macOS renders live text with subpixel smoothing and stem darkening, which reads a weight
-   heavier than the PNG and than the real preview. GOTCHAS 054. */
+   heavier than the PNG and than the real preview. */
 body{margin:0;padding:24px;background:#EDEEEA;font:14px/1.4 ui-sans-serif,system-ui,sans-serif;color:#101615;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 h1{font-size:18px;margin:0 0 4px}
 p{margin:0 0 20px;color:#5A625E}

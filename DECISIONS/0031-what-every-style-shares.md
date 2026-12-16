@@ -30,7 +30,7 @@ a style not worth offering.
 
 **B — Share the facts, not the component.** Each style presents owner, repo, language and
 stars in its own voice. Costs a per-style answer to the 100-character repo name, which is
-the single sharpest edge in this codebase (GOTCHAS 039).
+the single sharpest edge in this codebase.
 
 ## Decision
 

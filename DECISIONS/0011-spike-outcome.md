@@ -53,7 +53,6 @@ both stand as written.
   reads correctly on desktop, but at ~0.29 px/unit the lower rungs land at 1.46px and
   0.88px and compress into "thin". The card reads as one strong rule and three lighter ones
   there. No ladder on a 1200-unit canvas fixes this. Accepted rather than solved.
-  GOTCHAS 012 and 022.
 - **`card/meta` at 4.67px on a phone is at the edge of legible.** It is the least important
   text on the card, so this is a tolerated weakness, not a good outcome.
 - **The accent bar is coupled to canvas height and nothing asserts it.** It can thicken
@@ -62,7 +61,6 @@ both stand as written.
   71 units of headroom. Past that the label silently overlaps its neighbour while every
   overflow check still passes. Any future change to the accent bar, the header band, the
   footer or the padding has to be checked against the gutter label, not against overflow.
-  GOTCHAS 004 and 021.
 - **Staleness is dominated by our own edge, not by Camo.** Step 6 measured the downstream
   end because every spike change came with a deploy, which wipes the Vercel edge. In
   production nothing deploys when someone else's repo changes. Milestone 2 sets the whole
@@ -72,7 +70,7 @@ both stand as written.
   judgement call and remains the largest open risk in the project.
 - Two toolchain traps are now load-bearing knowledge: Commit Mono's release OTFs crash
   Satori (use the TTFs), and both `satori` and `@resvg/resvg-js` must be
-  `serverExternalPackages`. GOTCHAS 015 and 016.
+  `serverExternalPackages`.
 
 ## What would make us revisit
 
@@ -114,7 +112,7 @@ rebuilt from memory:
 - `WORST_CASE_DOC` lives on in `tests/fit.test.ts` as `worstCaseDoc()`, generated from the
   real `STACK_MAP` — every layer full of the longest display names its category actually
   has — which is a better worst case than the hand-written one it replaces.
-- `assert-fits.tsx`'s check moved into the same file. See GOTCHAS 041.
+- `assert-fits.tsx`'s check moved into the same file, and is verified able to fail.
 
 ## Evidence correction (2026-09-25) — the decision above is unchanged
 
@@ -124,9 +122,9 @@ them was already corrected elsewhere before this note was written.
 **The overflow assertion never reported headroom.** `assert-fits.tsx` returned
 `maxY=797` on an 800-unit canvas for every card, dense or empty, because the card's root
 is `height: 100%` and the lowest ink is always the frame's inner edge. It answered "does
-this overflow", never "by how much does it clear". **GOTCHAS 021 caught and corrected this
-on 2026-09-21**, four days before the teardown; GOTCHAS 041 records only that the
-replacement check finally landed and is now verified able to fail. Measured properly, by
+this overflow", never "by how much does it clear". **This was caught and corrected
+on 2026-09-21**, four days before the teardown; the replacement check landed later and is
+verified able to fail. Measured properly, by
 shrinking the canvas until ink spills, across all nine real fixtures rather than the two
 spike docs:
 
@@ -142,7 +140,7 @@ satori's own layout pass, which is the engine that lays out the real card:
 FRONTEND 110.0    TOOLING 96.0    BACKEND 96.0    INFRA 67.0
 ```
 
-GOTCHAS 004's table (102.4 / 94.3 / 88.6 / 65.9) came from a separate script and reads
+The planning-stage table of label widths (102.4 / 94.3 / 88.6 / 65.9) came from a separate script and reads
 5–8% low across the board.
 
 **The accent-bar coupling claim survives intact, and is in fact only consistent with the

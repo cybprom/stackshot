@@ -21,7 +21,7 @@ export type CardDeps = {
    * A factory, not a client. `createGitHubClient` starts the resolve deadline the moment
    * it is constructed, so building one up front puts every cache round-trip inside the
    * resolve's own budget. Built immediately before the resolve that needs it, and never
-   * at all on a cache hit. GOTCHAS 042.
+   * at all on a cache hit.
    *
    * Absent means no GITHUB_TOKEN: a misconfiguration that shipped, not a repo problem.
    */

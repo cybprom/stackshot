@@ -54,7 +54,7 @@ showing nothing, this project prefers too much.
   Sass; backend loses Express. zustand is untouched, keeping React and Redux.
 - **A repo that ships something can still lose a whole layer**, which C was supposed to
   avoid: spyde's frontend (VitePress, a docs devDependency) and laravel's frontend
-  (Tailwind, a devDependency by Laravel convention) both vanish. See GOTCHAS 035; whether
+  (Tailwind, a devDependency by Laravel convention) both vanish. Whether
   to add a "never empty a layer" exception is open.
 - CI and Docker signals are exempt, as tooling is. They are inferred (confidence 1), not
   declared, and GitHub Actions is dev-scoped infra that belongs on the card by design.
@@ -64,6 +64,6 @@ showing nothing, this project prefers too much.
 
 ## What would make us revisit
 
-- GOTCHAS 035's layer-emptying cases, if the judgement pass says those cards read as
+- Those layer-emptying cases, if the judgement pass says those cards read as
   broken.
 - A repo where one incidental runtime dependency turns the guard on and strips the stack.

@@ -66,9 +66,8 @@ and it costs more than the whole detection budget.
   oversight — see DESIGN's card anatomy.
 - We lose the ability to answer "is this card stale?" from the card itself. Staleness is
   now purely a cache-chain property, bounded by the numbers in ADR-0026.
-- The writeup loses a beat. `WRITEUP-OUTLINE.md` told this as "a constraint producing a
-  better feature than the thing it blocked". The honest version is better material: the
-  constraint produced a feature that looked clever, survived design review, shipped into
+- The story changes. This had been told as "a constraint producing a better feature than
+  the thing it blocked". The honest version: the constraint produced a feature that looked clever, survived design review, shipped into
   ARCHITECTURE as a justification, and was wrong the whole time for a reason anyone could
   have found by asking what the number says on day one.
 

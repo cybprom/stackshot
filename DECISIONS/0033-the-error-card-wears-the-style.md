@@ -80,7 +80,7 @@ bump, and the reason is worth stating so nobody "fixes" the omission.
   amendment line.** Two frames now carry that label flat in the body. The claim it was
   protecting — no all-caps on the *site* — is untouched.
 - Satori hangs rather than throws when a component returns a fragment where it wants a flex
-  child, which is how this change first failed. GOTCHAS 058.
+  child, which is how this change first failed.
 
 ## What would make us revisit
 

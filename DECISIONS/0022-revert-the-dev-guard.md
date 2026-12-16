@@ -43,12 +43,10 @@ wrong reason fails on the first repo whose shape differs.
   ones, so they are the first to fall off the 6-item cap.
 - `RawSignal.scope` remains load-bearing for ranking and for `runtimeOnly` entries, so
   nothing from the scope work is wasted.
-- What separates the two groups is a property of the technology, not of the scope: see
-  GOTCHAS 036 for the analysis across all nine fixtures and the two candidate signals it
-  identifies.
+- What separates the two groups is a property of the technology, not of the scope. Read
+  across all nine fixtures, that analysis points to two candidate signals, below.
 
 ## What would make us revisit
 
 - A map-level property that says which technologies are conventionally dev-declared, plus
-  a peer-dependency signal for the library case. Both are proposed in GOTCHAS 036 and
-  neither is built.
+  a peer-dependency signal for the library case. Both are proposed and neither is built.

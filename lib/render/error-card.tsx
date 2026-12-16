@@ -38,7 +38,7 @@ export function renderErrorCard(props: ErrorCardProps): Promise<Buffer> {
 
 /**
  * The Datasheet's error card is a derived 518 because its bands are fixed; the styles that
- * draw their real cards at content height draw their error cards the same way. GOTCHAS 050
+ * draw their real cards at content height draw their error cards the same way.
  * is why this is spelled rather than defaulted.
  */
 function errorHeight(style: ServedStyle): CardHeight {

@@ -37,7 +37,6 @@ const PLATFORM_CONFIG: Record<string, string> = {
 // now ships one too and its presence stopped meaning "monorepo". Counted rather than
 // opened, and counted the way selection filters, or examples/*/package.json revives the
 // same false positive. turbo.json, nx.json and lerna.json have no such second job.
-// GOTCHAS 044.
 const NEEDS_MULTIPLE_PACKAGES = new Set(["pnpm-workspace.yaml"]);
 
 /** Tooling and platform signals from which files exist. The detector that takes paths. */

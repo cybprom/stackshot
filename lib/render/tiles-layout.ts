@@ -1,6 +1,6 @@
 import type { StackItem, StackLayer } from "@/lib/stack-map/types";
 
-/** Five fit across 1200 units at `CARD.padding`; four did at the design's 44. GOTCHAS 048. */
+/** Five fit across 1200 units at `CARD.padding`; four did at the design's 44. */
 export const TILES_PER_ROW = 5;
 
 /**

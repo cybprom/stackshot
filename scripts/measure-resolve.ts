@@ -3,7 +3,6 @@
 //
 // Runs with a deliberately huge deadline so the true duration is visible rather than
 // clipped at 4s. The point is to choose PER_FETCH_MS and RESOLVE_DEADLINE_MS from data.
-// GOTCHAS 027, 042.
 import { createGitHubClient } from "@/lib/github/client";
 import { resolve, type Phase } from "@/lib/resolve";
 

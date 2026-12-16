@@ -234,7 +234,6 @@ describe("what a style reveals one at a time", () => {
  * and the HTML holds its opacity for exactly that long before going in one step. If the
  * delay were shorter the HTML would vanish mid-fade and the plate would flash its own
  * background; if it were longer a mismatched card would stay doubled for the difference.
- * GOTCHAS 063.
  */
 describe("the crossfade's two halves agree", () => {
   const CSS = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");

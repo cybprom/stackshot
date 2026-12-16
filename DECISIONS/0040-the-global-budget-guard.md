@@ -6,7 +6,7 @@
 ## Context
 
 One token serves every request, 5,000 GraphQL points and 5,000 REST calls an hour, and a
-cold resolve costs one of each (GOTCHAS 025). The card route is public and cannot be
+cold resolve costs one of each. The card route is public and cannot be
 limited per IP, because Camo fetches from a handful of addresses. A burst of new repos in
 READMEs, or someone scripting the route, could spend the whole hour, and then every new
 card would be an error card, including on the site. ARCHITECTURE already promised a guard:
@@ -18,7 +18,7 @@ whether the site obeys it too.
 ## Options considered
 
 **A — Ask GitHub before each resolve.** Exact. But `/rate_limit` reported zero usage while
-the headers moved (GOTCHAS 025), and it is a third request on a route limited to two (I6).
+the headers moved, and it is a third request on a route limited to two (I6).
 
 **B — Read the headers on the responses we already get, keep the last reading in Redis,
 guard the card route only.** No extra request. The reading lags by one resolve, which at

@@ -1,7 +1,7 @@
 # Cold render — raw measurements
 
 Method: cache-busted requests so every one reaches the function
-(x-vercel-cache: MISS). Summarised in GOTCHAS 020.
+(x-vercel-cache: MISS).
 
 ## Crude card, after ~25 minutes idle
 ```

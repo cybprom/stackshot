@@ -42,7 +42,7 @@ const PointerSchema = z.discriminatedUnion("kind", [
   z.object({
     kind: z.literal("ok"),
     // The canonical spelling from GraphQL, so a cache hit still renders the right name
-    // without an API call. The key is the request lowercased. GOTCHAS 040.
+    // without an API call. The key is the request lowercased.
     owner: z.string(),
     repo: z.string(),
     sha: z.string(),
@@ -73,7 +73,6 @@ export type Cache = {
 /**
  * Every key is namespaced by deployment. `.env.local` holds the production credentials,
  * so a local `next dev` would otherwise write pointers and PNGs that production serves.
- * GOTCHAS 043.
  */
 function scoped(key: string): string {
   return `${deployEnv()}:${key}`;
@@ -166,7 +165,7 @@ export function upstashCache(redis: Redis): Cache {
       const ex = pointerTtlSeconds(pointer);
       const key = pointerKey(owner, repo);
       // A failure only fills an empty slot: one slow request must not erase a good
-      // resolve for everyone else. GOTCHAS 069.
+      // resolve for everyone else.
       await guard("setPointer", () =>
         pointer.kind === "failed"
           ? redis.set<Pointer>(key, pointer, { ex, nx: true })

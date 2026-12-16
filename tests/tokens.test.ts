@@ -65,7 +65,7 @@ describe("the site's CSS palette matches the card's tokens", () => {
   /**
    * The plate behind the previewed card. It is CSS and not an inline style because the
    * theme toggle's System has to be answered by a media query rather than by script —
-   * which puts a third copy of these two values in play, hence the seam. GOTCHAS 056.
+   * which puts a third copy of these two values in play, hence the seam.
    */
   it("--preview-page matches the surface the card is previewed on", () => {
     expect(value(lightBlock, "preview-page")).toBe(PREVIEW.page.light.toLowerCase());
@@ -101,7 +101,7 @@ describe("the site's CSS palette matches the card's tokens", () => {
     });
 
     /**
-     * The previewed card's System is a media query answered in CSS (GOTCHAS 056). A band
+     * The previewed card's System is a media query answered in CSS. A band
      * that pinned `--preview-page` would freeze the plate behind the card to one scheme
      * inside it, while the card itself still followed the reader.
      */
