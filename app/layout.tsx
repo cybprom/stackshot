@@ -34,6 +34,15 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: "Stackshot",
   description: "A designed PNG of a GitHub repo's tech stack, for your README.",
+  // The image itself is app/opengraph-image.png, found by name; scripts/render-brand.tsx.
+  openGraph: {
+    title: "Stackshot: what's it built with?",
+    description: "Paste any GitHub repo. Get its stack as a card for your README, in light and dark.",
+    siteName: "Stackshot",
+    type: "website",
+  },
+  // Without it X falls back to a small square thumbnail.
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

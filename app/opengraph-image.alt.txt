@@ -1,0 +1,1 @@
+Stackshot: a GitHub repo's tech stack drawn as a card of lettered tiles, beside the question What's it built with?
